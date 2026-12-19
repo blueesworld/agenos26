@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>AgenOS 8.2</title>
+<title>AgenOS 8.3</title>
 <style>
 :root{--acc:#1ec27a;--acc2:#2f7cf6;--bg:#f2f3f7;--tx:#14151a;--tx2:#7a7c86;--card:#fff;--line:rgba(0,0,0,.06);--rad:22px;--fs:1;
 --sp:cubic-bezier(.32,.72,0,1);--bn:cubic-bezier(.34,1.4,.5,1)}
@@ -15,7 +15,6 @@ html,body{height:100%;overflow:hidden;background:#000;font-family:-apple-system,
 .wp{position:absolute;inset:0;background-size:cover;transition:background .5s var(--sp)}
 .layer{position:absolute;inset:0}
 .gl{background:linear-gradient(140deg,rgba(255,255,255,.3),rgba(255,255,255,.07));backdrop-filter:blur(26px) saturate(190%);-webkit-backdrop-filter:blur(26px) saturate(190%);border:1px solid rgba(255,255,255,.3);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.55),inset 0 -1px 0 rgba(255,255,255,.1),0 14px 30px -16px rgba(0,0,0,.5);color:#fff}
-/* Modern Liquid Glass bottom bar */
 .lgbar{position:absolute;left:14px;right:14px;bottom:18px;height:66px;border-radius:33px;display:flex;align-items:center;justify-content:space-around;padding:0 6px;z-index:30;
   background:linear-gradient(140deg,rgba(255,255,255,.30),rgba(255,255,255,.07));backdrop-filter:blur(34px) saturate(210%);-webkit-backdrop-filter:blur(34px) saturate(210%);
   border:1px solid rgba(255,255,255,.30);box-shadow:inset 0 1.5px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.08),0 20px 40px -18px rgba(0,0,0,.65);color:#fff;
@@ -27,11 +26,13 @@ html,body{height:100%;overflow:hidden;background:#000;font-family:-apple-system,
 .lgbar .lgi:active{transform:scale(.88)}
 .lgbar .lgi.on{background:rgba(255,255,255,.92);color:#111}
 .lgbar .lgi.accent{background:var(--acc);color:#fff}
-/* Status bar */
-#sb{position:absolute;top:0;left:0;right:0;height:42px;padding:11px 20px 0;display:flex;justify-content:space-between;align-items:center;font-size:.8rem;font-weight:600;z-index:70;color:#fff;pointer-events:none;transition:color .3s}
+/* Status bar + CC hotspot */
+#sb{position:absolute;top:0;left:0;right:0;height:44px;padding:11px 20px 0;display:flex;justify-content:space-between;align-items:center;font-size:.8rem;font-weight:600;z-index:70;color:#fff;pointer-events:none;transition:color .3s}
 #sb.dk,.bar.dk{color:var(--tx)}
-#sb>div{pointer-events:auto;display:flex;gap:6px;align-items:center;cursor:pointer}
+#sb>div{pointer-events:auto;display:flex;gap:6px;align-items:center;cursor:pointer;padding:8px 6px;margin:-8px -6px;border-radius:12px}
 #sbr{gap:6px}#sbr svg{display:block}
+#cc-hot{position:absolute;top:0;right:0;width:55%;height:48px;z-index:69;cursor:pointer}
+#nc-hot{position:absolute;top:0;left:0;width:45%;height:48px;z-index:69;cursor:pointer}
 .bar{position:absolute;bottom:7px;left:50%;width:110px;height:4px;margin-left:-55px;border-radius:3px;background:currentColor;color:#fff;opacity:.55;z-index:80;cursor:pointer;transition:color .3s}
 /* Lock */
 #lock{z-index:50;color:#fff;touch-action:none;transition:transform .5s var(--sp),opacity .4s}
@@ -123,7 +124,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:28px}
 .spec-row{display:flex;justify-content:space-between;gap:12px;padding:13px 16px;border-bottom:1px solid var(--line);font-size:.86rem}
 .spec-row:last-child{border:0}.spec-row span:first-child{color:var(--tx2)}.spec-row span:last-child{text-align:right;word-break:break-word;max-width:60%}
 .prog{height:6px;border-radius:3px;background:var(--line);overflow:hidden;margin:12px 0}.prog i{display:block;height:100%;background:var(--acc)}
-/* Update hero */
+/* Update */
 .uh{text-align:center;padding:10px 0 24px;position:relative}
 .ug{position:absolute;left:50%;top:60px;width:240px;height:240px;margin-left:-120px;border-radius:50%;background:radial-gradient(circle,var(--acc),transparent 68%);opacity:.28;filter:blur(18px);animation:brt 4s ease-in-out infinite}
 @keyframes brt{50%{transform:scale(1.15);opacity:.4}}
@@ -217,22 +218,47 @@ textarea{width:100%;height:60vh;background:var(--card);border:0;border-radius:va
 .tb button,.br button{width:42px;border-radius:50%;border:0;background:var(--acc);color:#fff;cursor:pointer}
 .dg{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;padding:8px 30px;justify-items:center}
 .dk2{width:68px;height:68px;border-radius:50%;border:0;background:var(--card);color:var(--tx);font-size:1.5rem;cursor:pointer;transition:transform .2s var(--bn)}.dk2:active{transform:scale(.9)}
-.cam{flex:1;position:relative;background:#000;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
-#cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.cam-top{position:relative;z-index:2;display:flex;justify-content:space-between;padding:14px 18px;color:#fff;font-size:.8rem}
-.cam-pill{background:rgba(0,0,0,.4);padding:5px 12px;border-radius:16px;backdrop-filter:blur(10px)}
-.cam-zoom{position:relative;z-index:2;display:flex;justify-content:center;gap:10px;padding:6px 0;color:#fff;font-size:.75rem;font-weight:700;margin-top:auto}
-.cam-zoom span{padding:6px 12px;border-radius:16px;background:rgba(0,0,0,.35);cursor:pointer;transition:.2s}
+/* ===== KAMERA 8.3 ===== */
+.cam{flex:1;position:relative;background:#000;display:flex;flex-direction:column;overflow:hidden}
+#cv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:transform .3s var(--sp)}
+.cam-overlay-top{position:absolute;top:0;left:0;right:0;z-index:3;padding:52px 16px 12px;display:flex;justify-content:space-between;align-items:center;
+  background:linear-gradient(180deg,rgba(0,0,0,.55),transparent);color:#fff}
+.cam-chip{background:rgba(20,20,24,.5);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(16px);padding:7px 13px;border-radius:16px;font-size:.72rem;font-weight:600}
+.cam-top-tools{display:flex;gap:8px}
+.cam-tool{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;font-size:.95rem;background:rgba(20,20,24,.5);border:1px solid rgba(255,255,255,.18);backdrop-filter:blur(16px);cursor:pointer;transition:transform .25s var(--bn),background .2s}
+.cam-tool:active{transform:scale(.86)}
+.cam-tool.on{background:var(--acc);border-color:transparent}
+.cam-zoom{position:absolute;left:0;right:0;bottom:210px;z-index:3;display:flex;justify-content:center;gap:8px}
+.cam-zoom span{padding:6px 13px;border-radius:16px;font-size:.72rem;font-weight:700;color:#fff;background:rgba(20,20,24,.45);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);cursor:pointer;transition:.25s var(--bn)}
 .cam-zoom span.on{background:#fff;color:#111}
-.cam-modes{position:relative;z-index:2;display:flex;justify-content:center;gap:14px;padding:8px 0;color:#fff;font-size:.8rem;font-weight:600}
-.cam-mode{opacity:.6;transition:.2s;cursor:pointer;padding:5px 10px;border-radius:14px}
-.cam-mode.on{opacity:1;background:rgba(255,255,255,.2)}
-.cam-bottom{position:relative;z-index:2;padding:14px 24px max(22px,env(safe-area-inset-bottom));background:linear-gradient(0deg,rgba(0,0,0,.6),transparent)}
-.cam-shutter{width:74px;height:74px;border-radius:50%;background:#fff;border:4px solid rgba(255,255,255,.5);cursor:pointer;transition:transform .2s var(--bn);margin:0 auto}
+.cam-pro{position:absolute;left:14px;right:14px;bottom:210px;z-index:4;display:none;gap:8px;flex-direction:column}
+.cam-pro.on{display:flex}
+.cam-pro-row{display:flex;align-items:center;gap:10px;background:rgba(20,20,24,.55);backdrop-filter:blur(18px);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:8px 12px;color:#fff;font-size:.68rem;font-weight:600}
+.cam-pro-row span{width:56px;opacity:.8}
+.cam-pro-row input{flex:1;accent-color:var(--acc);height:22px}
+.cam-modes{position:absolute;left:0;right:0;bottom:150px;z-index:3;display:flex;justify-content:center;gap:6px;padding:0 10px;overflow-x:auto}
+.cam-mode{padding:8px 14px;border-radius:18px;font-size:.76rem;font-weight:700;color:rgba(255,255,255,.7);cursor:pointer;white-space:nowrap;transition:.25s var(--bn)}
+.cam-mode.on{color:#111;background:#fff}
+.cam-mp{position:absolute;right:16px;bottom:210px;z-index:4;display:flex;flex-direction:column;gap:6px}
+.cam-mp span{padding:6px 10px;border-radius:14px;font-size:.66rem;font-weight:700;color:#fff;background:rgba(20,20,24,.45);backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.14);cursor:pointer}
+.cam-mp span.on{background:var(--acc);border-color:transparent}
+.cam-bottom{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:14px 22px max(20px,env(safe-area-inset-bottom));
+  display:flex;align-items:center;justify-content:space-between;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent)}
+.cam-thumb{width:52px;height:52px;border-radius:14px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);overflow:hidden;display:grid;place-items:center;font-size:1.1rem;color:#fff;cursor:pointer}
+.cam-thumb img{width:100%;height:100%;object-fit:cover}
+.cam-shutter{width:78px;height:78px;border-radius:50%;background:#fff;border:4px solid rgba(255,255,255,.45);cursor:pointer;transition:transform .2s var(--bn);position:relative}
 .cam-shutter:active{transform:scale(.86)}
-.cam-side{position:relative;z-index:2;display:flex;justify-content:space-between;padding:0 26px 10px;color:#fff}
-.cam-side div{width:44px;height:44px;border-radius:50%;background:rgba(255,255,255,.18);display:grid;place-items:center;font-size:1.1rem;cursor:pointer;backdrop-filter:blur(10px)}
-/* Weather */
+.cam-shutter.rec{background:#ff375f;border-color:rgba(255,55,95,.4)}
+.cam-flip{width:52px;height:52px;border-radius:50%;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.2);display:grid;place-items:center;font-size:1.2rem;color:#fff;cursor:pointer;transition:transform .3s var(--bn)}
+.cam-flip:active{transform:rotate(180deg) scale(.9)}
+.cam-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:6}
+.cam-flash.go{animation:flash .35s ease}
+@keyframes flash{0%{opacity:.9}100%{opacity:0}}
+.cam-rec{position:absolute;top:96px;left:50%;transform:translateX(-50%);z-index:4;display:none;align-items:center;gap:8px;background:rgba(0,0,0,.55);padding:6px 14px;border-radius:16px;color:#fff;font-size:.75rem;font-weight:700}
+.cam-rec.on{display:flex}
+.cam-rec i{width:8px;height:8px;border-radius:50%;background:#ff375f;animation:rec 1s infinite}
+@keyframes rec{50%{opacity:.3}}
+/* Weather / Store / Photos / Music */
 .wx-hero{text-align:center;padding:18px 0 10px}
 .wx-temp{font-size:86px;font-weight:200;letter-spacing:-5px;line-height:1}
 .wx-hi{font-size:18px;font-weight:600;opacity:.85;margin-top:2px}
@@ -245,7 +271,6 @@ textarea{width:100%;height:60vh;background:var(--card);border:0;border-radius:va
 .wx-card{background:var(--card);border-radius:20px;padding:14px}
 .wx-card small{color:var(--tx2);font-size:.7rem;text-transform:uppercase;letter-spacing:.05em}
 .wx-card b{display:block;font-size:1.4rem;font-weight:600;margin-top:6px}
-/* Store */
 .store-hero{border-radius:26px;padding:22px;margin:8px 0 18px;color:#fff;position:relative;overflow:hidden;
   background:linear-gradient(135deg,var(--acc),var(--acc2));box-shadow:0 24px 50px -26px color-mix(in srgb,var(--acc) 70%,transparent)}
 .store-hero h2{font-size:1.4rem;font-weight:800;letter-spacing:-.02em}
@@ -261,7 +286,6 @@ textarea{width:100%;height:60vh;background:var(--card);border:0;border-radius:va
   transition:transform .25s var(--bn)}
 .store-btn:active{transform:scale(.9)}
 .store-btn.installed{background:var(--card);color:var(--tx2)}
-/* Photos */
 .ph-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;padding:8px}
 .ph-tile{aspect-ratio:1;border-radius:12px;cursor:pointer;overflow:hidden;position:relative;background:var(--card)}
 .ph-tile img{width:100%;height:100%;object-fit:cover;display:block}
@@ -270,7 +294,6 @@ textarea{width:100%;height:60vh;background:var(--card);border:0;border-radius:va
 .ph-view img{flex:1;width:100%;object-fit:contain;background:#000}
 .ph-bar{display:flex;justify-content:space-around;padding:14px 20px max(20px,env(safe-area-inset-bottom));color:#fff}
 .ph-bar button{background:rgba(255,255,255,.14);border:0;color:#fff;width:46px;height:46px;border-radius:50%;font-size:1.1rem;cursor:pointer}
-/* Music player */
 .mu-art{width:220px;height:220px;border-radius:20px;margin:14px auto;background:linear-gradient(140deg,var(--acc),var(--acc2));box-shadow:0 30px 60px -24px rgba(0,0,0,.8);display:grid;place-items:center;font-size:4rem;color:#fff}
 .mu-title{text-align:center;font-size:1.3rem;font-weight:700}
 .mu-sub{text-align:center;color:var(--tx2);font-size:.85rem;margin-bottom:14px}
@@ -300,6 +323,8 @@ textarea{width:100%;height:60vh;background:var(--card);border:0;border-radius:va
     <div id="lh">Nach oben wischen · Gedrückt halten zum Anpassen</div>
     <div id="lock-auth"></div>
   </div>
+  <div id="cc-hot" onclick="O.cc(1)"></div>
+  <div id="nc-hot" onclick="O.nc(1)"></div>
   <div id="sb"><div id="sbl"><span id="st">9:41</span></div><div id="sbr"></div></div>
   <div id="wins"></div>
   <div id="cc" class="layer"></div>
@@ -318,17 +343,17 @@ textarea{width:100%;height:60vh;background:var(--card);border:0;border-radius:va
     <button onclick="O.nav('recents')">▢</button>
   </div>
   <div id="setup" class="layer"><div class="si"><div class="sb2" id="sbody"></div><div class="sdots" id="sdots"></div><button class="btn" id="snext" onclick="O.sNext()">Starten</button></div></div>
-  <div id="boot"><div class="bi"><h1><b>Agen</b>OS <em>8.2</em></h1><div class="bb"><i id="bf"></i></div></div></div>
+  <div id="boot"><div class="bi"><h1><b>Agen</b>OS <em>8.3</em></h1><div class="bb"><i id="bf"></i></div></div></div>
   <div id="dim"></div>
 </div>
 <script>
 (function(){"use strict";
-const $=s=>document.querySelector(s),VER='8.2',BLD='AGN-8.2.0.712(EX01)';
+const $=s=>document.querySelector(s),VER='8.3',BLD='AGN-8.3.0.812(EX01)';
 const D={
   wifi:1,bt:0,air:0,data:1,dark:0,dnd:0,torch:0,rot:0,saver:0,loc:0,hot:0,
   bright:85,vol:50,acc:'#1ec27a',wp:5,fs:100,h24:1,
-  name:'AgenPhone 1',notes:'Willkommen bei AgenOS 8.2',
-  notif:[['💬','Mira','Sind die Geräte raus?'],['⚙️','System','AgenOS 8.2 ist installiert']],
+  name:'AgenPhone 1',notes:'Willkommen bei AgenOS 8.3',
+  notif:[['💬','Mira','Sind die Geräte raus?'],['⚙️','System','AgenOS 8.3 ist installiert']],
   cam:'ask',setupDone:0,lang:'de',inst:['calc','notes','clock','weather','files','music'],
   sound:'ring',net:'5g',auto:1,
   lk:{st:0,col:'#ffffff',wt:200,date:1},
@@ -336,13 +361,13 @@ const D={
   pin:'',fp:0,lockMode:'swipe',navMode:'gesture',
   photos:[],recents:[],wxCity:'Berlin'
 };
-let S;try{S=Object.assign({},D,JSON.parse(localStorage.getItem('agen82')||'{}'))}catch(e){S=Object.assign({},D)}
+let S;try{S=Object.assign({},D,JSON.parse(localStorage.getItem('agen83')||'{}'))}catch(e){S=Object.assign({},D)}
 S.lk=Object.assign({},D.lk,S.lk||{});
 if(!Array.isArray(S.cq))S.cq=D.cq.slice();
 if(!Array.isArray(S.inst))S.inst=D.inst.slice();
 if(!Array.isArray(S.photos))S.photos=[];
 if(!Array.isArray(S.recents))S.recents=[];
-const save=()=>{try{localStorage.setItem('agen82',JSON.stringify(S))}catch(e){}};
+const save=()=>{try{localStorage.setItem('agen83',JSON.stringify(S))}catch(e){}};
 const WPS=[
   'linear-gradient(165deg,#a8c0ff,#c7a6f5 50%,#ffc3d8)',
   'linear-gradient(165deg,#0f2027,#2c5364 55%,#4fd1c5)',
@@ -377,6 +402,7 @@ const DOCK=[
 ];
 const ALL=[...BASE,...INST,...DOCK];
 let open=null,pg='home',page=0,calcHist=[],calc={d:'0',a:null,o:null,f:1},dial='',camMode='foto',camMP='12',camZoom=1,timerIv=null;
+let camState={flash:false,grid:false,hdr:true,timer:0,rec:false,recSec:0,recIv:null,facing:'environment'};
 let appTab={weather:'heute',phone:'dial',store:'discover',notes:'edit',music:'player'};
 const fmt=d=>d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit',hour12:!S.h24});
 function toast(t){const e=$('#toast');if(!e)return;e.textContent=t;e.classList.add('on');
@@ -485,13 +511,13 @@ function specs(){
   return[['Gerätename',S.name],['AgenOS-Version',VER],['Build-Nummer',BLD],['Android-Basis','16'],['Sicherheitspatch','5. Dezember 2026'],['Kernel','6.6.30-agen-lts'],['Modell',ua.model||navigator.platform||'Web Device'],['CPU-Kerne',navigator.hardwareConcurrency||'N/A'],['Arbeitsspeicher',navigator.deviceMemory?navigator.deviceMemory+' GB':'N/A'],['Display',screen.width+' × '+screen.height],['GPU',gpu],['Sprache',navigator.language||'N/A'],['Online',navigator.onLine?'Ja':'Nein']].map(r=>`<div class="spec-row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('');
 }
 function updUI(){
-  const m={idle:['Dein Gerät ist auf dem neuesten Stand','Letzte Prüfung: '+(U.t||'heute')],chk:['Suche nach Updates …','Bitte einen Moment Geduld'],ok:['AgenOS 8.2 ist aktuell','Geprüft um '+U.t]}[U.st];
-  const mid=U.st==='chk'?'':U.st==='ok'?'<svg viewBox="0 0 56 56"><path d="M12 29l11 11 21-23"/></svg>':'8.2';
+  const m={idle:['Dein Gerät ist auf dem neuesten Stand','Letzte Prüfung: '+(U.t||'heute')],chk:['Suche nach Updates …','Bitte einen Moment Geduld'],ok:['AgenOS 8.3 ist aktuell','Geprüft um '+U.t]}[U.st];
+  const mid=U.st==='chk'?'':U.st==='ok'?'<svg viewBox="0 0 56 56"><path d="M12 29l11 11 21-23"/></svg>':'8.3';
   return`<div class="uh"><div class="ug"></div><div class="ulogo"><svg class="ur ${U.st}" viewBox="0 0 120 120"><circle class="ub" cx="60" cy="60" r="54"/><circle class="uf" cx="60" cy="60" r="54"/></svg><div class="un">${mid}</div></div>
-  <h2 class="uv">Agen<b style="font-weight:300">OS</b> <em>8.2</em></h2><p>${m[0]}<br><span style="opacity:.8">${m[1]}</span></p></div>
+  <h2 class="uv">Agen<b style="font-weight:300">OS</b> <em>8.3</em></h2><p>${m[0]}<br><span style="opacity:.8">${m[1]}</span></p></div>
   <button class="btn" ${U.st==='chk'?'disabled':''} onclick="O.chk()">${U.st==='chk'?'Wird geprüft …':'Nach Updates suchen'}</button>
   <div class="sec">Versionsinformationen</div><div class="grp">${[['Version','AgenOS '+VER],['Build-Nummer',BLD],['Android-Basis','16'],['Sicherheitspatch','5. Dezember 2026']].map(r=>`<div class="spec-row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}</div>
-  <div class="sec">Neu in AgenOS 8.2</div><div class="grp">${['Moderne Liquid-Glass-Bottom-Bar mit echten Tabs','Wetter, Telefon, Store, Notizen, Musik neu','Kamera & Fotos verbessert','Navigation Gesten oder 3 Tasten','Viele Bugfixes'].map(t=>`<div class="row" style="cursor:default;min-height:46px;font-size:.88rem"><span style="color:var(--acc)">●</span><div class="g">${t}</div></div>`).join('')}</div>
+  <div class="sec">Neu in AgenOS 8.3</div><div class="grp">${['Control Center zuverlässig öffnen','Kamera-App komplett neu (PRO, MP, Modi)','Liquid-Glass-Bottom-Bar mit echten Tabs','Wetter, Telefon, Store, Notizen, Musik','Navigation Gesten oder 3 Tasten'].map(t=>`<div class="row" style="cursor:default;min-height:46px;font-size:.88rem"><span style="color:var(--acc)">●</span><div class="g">${t}</div></div>`).join('')}</div>
   <div class="grp">${tog('auto','🔄','Automatisch aktualisieren','Über WLAN laden')}</div>`;
 }
 const PG={
@@ -542,7 +568,7 @@ sound:()=>['Töne & Haptik',`<div class="grp">${rng('Lautstärke','vol',0,100,'%
 battery:()=>['Batterie',`<div class="grp" style="padding:24px;text-align:center"><div style="font-size:3.2rem;font-weight:300">${bat.l}%</div><div style="color:var(--tx2)">${bat.c?'Wird geladen ⚡':'Entlädt'}</div><div class="prog"><i style="width:${bat.l}%"></i></div></div><div class="grp">${tog('saver','🔋','Energiesparmodus','')}</div>`],
 privacy:()=>['Datenschutz',`<div class="grp">${tog('loc','📍','Standortdienste','')}<div class="row" onclick="O.camp()"><div class="ci">📷</div><div class="g">Kamerazugriff<div class="s">${S.cam==='deny'?'Verweigert':S.cam==='ok'?'Erlaubt':'Nachfragen'}</div></div></div></div>`],
 update:()=>['Softwareupdate',updUI()],
-about:()=>['Über das Gerät',`<div style="text-align:center;padding:6px 0 20px"><div style="font-size:2.6rem;font-weight:700;letter-spacing:-1.5px">Agen<span style="font-weight:300">OS</span> <span style="color:var(--acc)">8.2</span></div><div style="color:var(--tx2);font-size:.85rem">Build ${BLD}</div></div>
+about:()=>['Über das Gerät',`<div style="text-align:center;padding:6px 0 20px"><div style="font-size:2.6rem;font-weight:700;letter-spacing:-1.5px">Agen<span style="font-weight:300">OS</span> <span style="color:var(--acc)">8.3</span></div><div style="color:var(--tx2);font-size:.85rem">Build ${BLD}</div></div>
 <div class="grp"><div class="row"><div class="g">Gerätename</div><input value="${S.name}" onchange="O.nm(this.value)" style="background:none;border:0;color:var(--tx);text-align:right;font:inherit;outline:0;width:55%"></div></div>
 <div class="sec">Versionsinformationen</div><div class="grp">${specs()}</div><div class="grp"><div class="row" onclick="O.reset()"><div class="g" style="color:#ff453a">Werkseinstellungen</div></div></div>`]
 };
@@ -562,11 +588,47 @@ function rEd(){
   else b=`<div class="wps" style="padding:0">${WPS.map((w,i)=>`<i class="${S.wp==i?'on':''}" style="background:${w}" onclick="O.wp(${i})"></i>`).join('')}</div>`;
   $('#lked').innerHTML=`<div class="gr"></div><div class="tabs">${tabs.map((t,i)=>`<div class="${tab==i?'on':''}" onclick="O.tab(${i})">${t}</div>`).join('')}</div><div class="ebody">${b}</div><div class="eb"><button class="btn g2" onclick="O.lkEnd(0)">Abbrechen</button><button class="btn" onclick="O.lkEnd(1)">Fertig</button></div>`;
 }
-/* ===== APP TEMPLATES ===== */
 function appHeader(title,back){return`<div class="hd">${back?'<button class="bk" onclick="O.home()">‹</button>':''}<h1>${title}</h1></div>`}
 function tabbar(app,items){
   const cur=appTab[app];
   return`<div class="lgbar">${items.map(it=>`<div class="lgi ${cur===it[0]?'on':''} ${it[2]?'accent':''}" onclick="O.setTab('${app}','${it[0]}')"><b>${it[1]}</b>${it[3]||''}</div>`).join('')}</div>`;
+}
+/* ===== KAMERA TEMPLATE ===== */
+function camHTML(){
+  const last=S.photos[0];
+  const zoomBtns=[0.5,1,2,5].map(z=>`<span class="${camZoom==z?'on':''}" onclick="O.zoom(${z})">${z}×</span>`).join('');
+  const modes=['Foto','Video','Porträt','Nacht','PRO','Panorama'];
+  const modeBtns=modes.map(m=>`<div class="cam-mode ${camMode===m.toLowerCase()?'on':''}" onclick="O.camMode('${m.toLowerCase()}')">${m}</div>`).join('');
+  const mpBtns=['12','48','108'].map(m=>`<span class="${camMP===m?'on':''}" onclick="O.camSetMP('${m}')">${m}MP</span>`).join('');
+  const proPanel=camMode==='pro'?`<div class="cam-pro on">
+    <div class="cam-pro-row"><span>ISO</span><input type="range" min="50" max="3200" value="200" oninput="O.proVal('iso',this.value)"></div>
+    <div class="cam-pro-row"><span>EV</span><input type="range" min="-2" max="2" step="0.1" value="0" oninput="O.proVal('ev',this.value)"></div>
+    <div class="cam-pro-row"><span>Fokus</span><input type="range" min="0" max="100" value="50" oninput="O.proVal('focus',this.value)"></div>
+    <div class="cam-pro-row"><span>WB</span><input type="range" min="2500" max="8000" value="5500" oninput="O.proVal('wb',this.value)"></div>
+  </div>`:'';
+  return`<div class="cam">
+    <video id="cv" autoplay playsinline muted style="transform:scale(${camZoom})"></video>
+    <div class="cam-flash" id="cam-flash"></div>
+    <div class="cam-overlay-top">
+      <div class="cam-chip" id="cam-status">${camState.rec?'● REC':'Kamera bereit'}</div>
+      <div class="cam-top-tools">
+        <div class="cam-tool ${camState.flash?'on':''}" onclick="O.camToggle('flash')">⚡</div>
+        <div class="cam-tool ${camState.grid?'on':''}" onclick="O.camToggle('grid')">⊞</div>
+        <div class="cam-tool ${camState.hdr?'on':''}" onclick="O.camToggle('hdr')">HDR</div>
+        <div class="cam-tool" onclick="O.camTimer()">${camState.timer?camState.timer+'s':'⏱'}</div>
+      </div>
+    </div>
+    <div class="cam-rec ${camState.rec?'on':''}"><i></i><span id="cam-rec-t">00:00</span></div>
+    <div class="cam-zoom">${zoomBtns}</div>
+    <div class="cam-mp">${mpBtns}</div>
+    ${proPanel}
+    <div class="cam-modes">${modeBtns}</div>
+    <div class="cam-bottom">
+      <div class="cam-thumb" onclick="O.app('photos')">${last?`<img src="${last.url}">`:'🖼'}</div>
+      <div class="cam-shutter ${camState.rec?'rec':''}" onclick="O.shut()"></div>
+      <div class="cam-flip" onclick="O.camFlip()">🔄</div>
+    </div>
+  </div>`;
 }
 const APP={
 settings:()=>{pg='home';return''},
@@ -582,14 +644,11 @@ clock:()=>`${appHeader('Uhr')}<div class="bd" style="text-align:center"><div id=
 weather:()=>{
   const t=appTab.weather;
   let body='';
-  if(t==='heute'||t==='staedte'||t==='karte'||t==='liste'||t==='settings'){
-    if(t==='heute')body=`<div class="wx-hero"><div style="color:var(--tx2);font-size:.9rem">${S.wxCity}</div><div class="wx-temp" id="wx-temp">21°</div><div class="wx-hi" id="wx-hi">H:24° · T:16°</div><div style="color:var(--tx2);font-size:.85rem" id="wx-sub">Teilweise bewölkt</div></div>
-    <div class="grp" style="padding:8px 0" id="wx-hourly"></div><div class="grp" style="padding:8px 0" id="wx-daily"></div><div class="wx-detail" id="wx-detail"></div>`;
-    else if(t==='staedte')body=`<div class="grp">${['Berlin','Hamburg','München','Köln'].map(c=>`<div class="row" onclick="O.wxCity('${c}')"><div class="ci" style="background:#0a84ff">🏙</div><div class="g">${c}</div>${S.wxCity===c?'<span style="color:var(--acc)">✓</span>':''}</div>`).join('')}</div>`;
-    else if(t==='karte')body=`<div class="grp" style="padding:20px;text-align:center"><div style="font-size:4rem">🗺</div><p style="color:var(--tx2);margin-top:8px">Wetterkarte für ${S.wxCity}</p><button class="btn" style="margin-top:14px" onclick="O.setTab('weather','heute')">Zurück zu Heute</button></div>`;
-    else if(t==='liste')body=`<div class="grp">${['Berlin 21° ⛅','Hamburg 19° 🌧️','München 23° ☀️','Köln 20° ⛅'].map(x=>`<div class="row"><div class="ci" style="background:#0a84ff">☀️</div><div class="g">${x}</div></div>`).join('')}</div>`;
-    else body=`<div class="grp">${tog('wifi','📶','WLAN','')}${tog('loc','📍','Standort','')}<div class="row" onclick="O.wxCity('Berlin')"><div class="ci" style="background:#0a84ff">🏙</div><div class="g">Stadt<div class="s">${S.wxCity}</div></div></div></div>`;
-  }
+  if(t==='heute')body=`<div class="wx-hero"><div style="color:var(--tx2);font-size:.9rem">${S.wxCity}</div><div class="wx-temp" id="wx-temp">21°</div><div class="wx-hi" id="wx-hi">H:24° · T:16°</div><div style="color:var(--tx2);font-size:.85rem" id="wx-sub">Teilweise bewölkt</div></div>
+  <div class="grp" style="padding:8px 0" id="wx-hourly"></div><div class="grp" style="padding:8px 0" id="wx-daily"></div><div class="wx-detail" id="wx-detail"></div>`;
+  else if(t==='staedte')body=`<div class="grp">${['Berlin','Hamburg','München','Köln'].map(c=>`<div class="row" onclick="O.wxCity('${c}')"><div class="ci" style="background:#0a84ff">🏙</div><div class="g">${c}</div>${S.wxCity===c?'<span style="color:var(--acc)">✓</span>':''}</div>`).join('')}</div>`;
+  else if(t==='karte')body=`<div class="grp" style="padding:20px;text-align:center"><div style="font-size:4rem">🗺</div><p style="color:var(--tx2);margin-top:8px">Wetterkarte für ${S.wxCity}</p><button class="btn" style="margin-top:14px" onclick="O.setTab('weather','heute')">Zurück zu Heute</button></div>`;
+  else body=`<div class="grp">${['Berlin 21° ⛅','Hamburg 19° 🌧️','München 23° ☀️','Köln 20° ⛅'].map(x=>`<div class="row"><div class="ci" style="background:#0a84ff">☀️</div><div class="g">${x}</div></div>`).join('')}</div>`;
   return`${appHeader('Wetter')}<div class="bd" id="wx-body">${body}</div>`+
   tabbar('weather',[['heute','⛅','','','Heute'],['staedte','🏙','','','Städte'],['karte','🗺','','','Karte'],['liste','📋','','','Liste']]);
 },
@@ -605,14 +664,7 @@ music:()=>{
   return`${appHeader('Musik')}<div class="bd">${body}</div>`+
   tabbar('music',[['player','▶','','','Player'],['liste','📋','','','Playlist'],['search','🔍','','','Suche']]);
 },
-cam:()=>`<div class="cam">
-  <video id="cv" autoplay playsinline muted></video>
-  <div class="cam-top"><div class="cam-pill" id="cam-status">Kamera bereit</div><div class="cam-pill">${camMP} MP · ${camZoom}×</div></div>
-  <div class="cam-zoom"><span class="${camZoom==0.5?'on':''}" onclick="O.zoom(0.5)">0.5×</span><span class="${camZoom==1?'on':''}" onclick="O.zoom(1)">1×</span><span class="${camZoom==2?'on':''}" onclick="O.zoom(2)">2×</span><span class="${camZoom==5?'on':''}" onclick="O.zoom(5)">5×</span></div>
-  <div class="cam-modes">${['Foto','Video','Panorama','PRO'].map(m=>`<div class="cam-mode ${camMode===m.toLowerCase()?'on':''}" onclick="O.camMode('${m.toLowerCase()}')">${m}</div>`).join('')}</div>
-  <div class="cam-side"><div onclick="O.camMP()">MP</div><div onclick="toast('Blitz')">⚡</div><div onclick="toast('Raster')">⊞</div><div onclick="toast('HDR')">HDR</div></div>
-  <div class="cam-bottom"><div class="cam-shutter" onclick="O.shut()"></div></div>
-</div>`,
+cam:camera=>camHTML(),
 phone:()=>{
   const t=appTab.phone;
   let body='';
@@ -640,12 +692,11 @@ store:()=>{
   tabbar('store',[['discover','✨','','','Entdecken'],['charts','📈','','','Charts'],['updates','⬆️','','','Updates'],['mine','📦','','','Meine']]);
 }
 };
-/* SETUP */
 let si=0,agreed=0;
 const ST=[
 ['',()=>`<div class="blob" style="background:var(--acc);top:-120px;right:-160px"></div><div class="blob" style="background:#6a8bff;bottom:20px;left:-200px;animation-delay:-4s"></div><div class="hello">${['Hallo','Hello','Merhaba','Bonjour'].map((w,i)=>`<span style="animation-delay:${i*2}s">${w}</span>`).join('')}</div>`,'Starten'],
 ['Sprache & Region',()=>`<p>Wähle die Sprache für dein Gerät.</p>${[['de','Deutsch','Deutschland'],['en','English','United States'],['tr','Türkçe','Türkiye']].map(l=>`<div class="so ${S.lang===l[0]?'on':''}" onclick="O.sp('${l[0]}')"><div class="g">${l[1]}<small>${l[2]}</small></div><div class="rd"></div></div>`).join('')}`,'Weiter'],
-['Nutzungsbedingungen',()=>`<p>Bitte lies und akzeptiere die Bedingungen von AgenOS, um fortzufahren.</p><div class="grp" style="padding:16px;font-size:.84rem;color:var(--tx2);line-height:1.55;max-height:210px;overflow:auto">Mit der Nutzung von AgenOS stimmst du den Nutzungsbedingungen und der Datenschutzerklärung zu. Diagnosedaten werden nur mit deiner Erlaubnis gesendet. Du kannst deine Einstellungen jederzeit unter Datenschutz ändern.</div><div class="so ${agreed?'on':''}" onclick="O.agree()"><div class="g">Ich stimme zu</div><div class="rd"></div></div>`,'Weiter'],
+['Nutzungsbedingungen',()=>`<p>Bitte lies und akzeptiere die Bedingungen von AgenOS, um fortzufahren.</p><div class="grp" style="padding:16px;font-size:.84rem;color:var(--tx2);line-height:1.55;max-height:210px;overflow:auto">Mit der Nutzung von AgenOS stimmst du den Nutzungsbedingungen und der Datenschutzerklärung zu. Diagnosedaten werden nur mit deiner Erlaubnis gesendet.</div><div class="so ${agreed?'on':''}" onclick="O.agree()"><div class="g">Ich stimme zu</div><div class="rd"></div></div>`,'Weiter'],
 ['WLAN',()=>`<p>Verbinde dich mit einem Netzwerk, um Updates zu laden.</p>${[['Agen_Home_5G','Gesichert'],['Gastnetz','Offen']].map(w=>`<div class="so ${S.wifi&&w[0]==='Agen_Home_5G'?'on':''}" onclick="O.sw()"><div class="g">${w[0]}<small>${w[1]}</small></div><div class="rd"></div></div>`).join('')}`,'Weiter'],
 ['Design',()=>`<p>Wähle dein Erscheinungsbild und deine Akzentfarbe.</p><div style="display:flex;gap:12px;margin-bottom:16px">${[[0,'Hell','#f2f3f7','#14151a'],[1,'Dunkel','#17181d','#fff']].map(m=>`<div class="so ${!!S.dark==!!m[0]?'on':''}" style="flex:1;flex-direction:column;background:${m[2]};color:${m[3]}" onclick="O.sd(${m[0]})"><b>${m[1]}</b></div>`).join('')}</div><div class="grp"><div class="sw">${ACC.map(c=>`<i class="${S.acc==c?'on':''}" style="background:${c}" onclick="O.acc('${c}')"></i>`).join('')}</div></div>`,'Weiter'],
 ['Alles bereit',()=>`<div style="text-align:center;margin-top:60px"><div class="ulogo" style="margin:0 auto 20px"><svg class="ur ok" viewBox="0 0 120 120"><circle class="ub" cx="60" cy="60" r="54"/><circle class="uf" cx="60" cy="60" r="54"/></svg><div class="un"><svg viewBox="0 0 56 56"><path d="M12 29l11 11 21-23"/></svg></div></div><p>AgenOS ${VER} ist eingerichtet.<br>Viel Spaß mit deinem Gerät.</p></div>`,'Fertig']
@@ -678,7 +729,7 @@ const O={
     O.drawer(0);
   },
   home(){
-    if(open){const o=$('#win-'+open);if(o)o.classList.remove('on');open=null;O.stopCam()}
+    if(open){const o=$('#win-'+open);if(o)o.classList.remove('on');open=null;O.stopCam();O.stopRec()}
     const h=$('#home');if(h){h.style.transform='';h.style.opacity=1}
     O.cc(0);O.nc(0);theme();
   },
@@ -775,7 +826,7 @@ const O={
   chk(){U.st='chk';rSet();setTimeout(()=>{U.st='ok';U.t=fmt(new Date());rSet()},2800)},
   reset(){
     if(confirm('Alle Einstellungen zurücksetzen?')){
-      try{localStorage.removeItem('agen82')}catch(e){}
+      try{localStorage.removeItem('agen83')}catch(e){}
       S=Object.assign({},D,{lk:Object.assign({},D.lk),cq:D.cq.slice(),inst:D.inst.slice(),photos:[],recents:[]});
       S.setupDone=0;theme();status();O.home();O.lock();O.startSetup();
     }
@@ -805,29 +856,59 @@ const O={
     let s=300;const t=setInterval(()=>{s--;const e=$('#tm');if(!e||s<0){clearInterval(t);timerIv=null;if(s<0)toast('⏰ Timer abgelaufen');return}e.textContent=String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},1000);
     timerIv=t;toast('Timer gestartet');if(open==='clock')O.app('clock');
   },
+  /* KAMERA */
   async cam(){
     if(S.cam==='deny')return toast('Kamera in Datenschutz gesperrt');
     try{
-      O.st=await navigator.mediaDevices.getUserMedia({video:{facingMode:'environment'}});
+      if(O.st){try{O.st.getTracks().forEach(t=>t.stop())}catch(e){}O.st=null}
+      O.st=await navigator.mediaDevices.getUserMedia({video:{facingMode:camState.facing}});
       const v=$('#cv');if(v)v.srcObject=O.st;
-      const s=$('#cam-status');if(s)s.textContent='Live';
+      const s=$('#cam-status');if(s&&!camState.rec)s.textContent='Live';
       S.cam='ok';save();
     }catch(e){toast('Kamera nicht verfügbar')}
   },
   stopCam(){if(O.st){try{O.st.getTracks().forEach(t=>t.stop())}catch(e){}O.st=null}},
-  camMode(m){camMode=m;if(open==='cam'||open==='camera')O.app('camera');toast('Modus: '+m.toUpperCase())},
+  stopRec(){if(camState.recIv){clearInterval(camState.recIv);camState.recIv=null}camState.rec=false;camState.recSec=0},
+  camMode(m){
+    camMode=m;
+    if(open==='cam'||open==='camera')O.app('camera');
+    toast('Modus: '+m.toUpperCase());
+  },
+  camToggle(k){camState[k]=!camState[k];if(open==='cam'||open==='camera')O.app('camera');toast(k.toUpperCase()+': '+(camState[k]?'An':'Aus'))},
+  camTimer(){camState.timer=camState.timer?0:3;if(open==='cam'||open==='camera')O.app('camera');toast(camState.timer?'Timer 3s':'Timer aus')},
   zoom(z){camZoom=z;if(open==='cam'||open==='camera')O.app('camera')},
-  camMP(){const arr=['12','48','108'];camMP=arr[(arr.indexOf(camMP)+1)%arr.length];if(open==='cam'||open==='camera')O.app('camera');toast(camMP+' MP')},
+  camSetMP(m){camMP=m;if(open==='cam'||open==='camera')O.app('camera');toast(m+' MP')},
+  camFlip(){camState.facing=camState.facing==='environment'?'user':'environment';O.cam();toast('Kamera gedreht')},
+  proVal(k,v){toast(k.toUpperCase()+' '+v)},
   shut(){
+    if(camMode==='video'){O.toggleRec();return}
     const v=$('#cv');
     if(!O.st||!v){toast('Kamera nicht aktiv');return}
-    try{
-      const c=document.createElement('canvas');c.width=v.videoWidth||640;c.height=v.videoHeight||480;
-      c.getContext('2d').drawImage(v,0,0);
-      const url=c.toDataURL('image/jpeg',0.85);
-      S.photos.unshift({url,mp:camMP,mode:camMode,ts:Date.now()});
-      save();toast('Foto aufgenommen');
-    }catch(e){toast('Foto aufgenommen')}
+    const doShot=()=>{
+      try{
+        const c=document.createElement('canvas');c.width=v.videoWidth||640;c.height=v.videoHeight||480;
+        c.getContext('2d').drawImage(v,0,0);
+        const url=c.toDataURL('image/jpeg',0.85);
+        S.photos.unshift({url,mp:camMP,mode:camMode,ts:Date.now()});
+        save();
+        const fl=$('#cam-flash');if(fl){fl.classList.remove('go');void fl.offsetWidth;fl.classList.add('go')}
+        toast('Foto aufgenommen');
+        if(open==='cam'||open==='camera')setTimeout(()=>O.app('camera'),300);
+      }catch(e){toast('Foto aufgenommen')}
+    };
+    if(camState.timer){toast('Timer '+camState.timer+'s');setTimeout(doShot,camState.timer*1000)}else doShot();
+  },
+  toggleRec(){
+    if(camState.rec){O.stopRec();toast('Aufnahme beendet');if(open==='cam'||open==='camera')O.app('camera');return}
+    camState.rec=true;camState.recSec=0;
+    camState.recIv=setInterval(()=>{
+      camState.recSec++;
+      const t=$('#cam-rec-t');
+      if(t)t.textContent=String(Math.floor(camState.recSec/60)).padStart(2,'0')+':'+String(camState.recSec%60).padStart(2,'0');
+    },1000);
+    const s=$('#cam-status');if(s)s.textContent='● REC';
+    if(open==='cam'||open==='camera')O.app('camera');
+    toast('Aufnahme gestartet');
   },
   renderPhotos(){
     const g=$('#ph-grid');if(!g)return;
@@ -885,7 +966,7 @@ const O={
   wxCity(c){S.wxCity=c;save();appTab.weather='heute';if(open==='weather')O.app('weather')},
   renderFiles(filter){
     const el=$('#files-list');if(!el)return;
-    const files=[['Dokumente','📁'],['Bilder','📁'],['Downloads','📁'],['Musik','📁'],['AgenOS_8.2.pdf','📄'],['Screenshot_2026.png','🖼'],['Notiz.txt','📝']];
+    const files=[['Dokumente','📁'],['Bilder','📁'],['Downloads','📁'],['Musik','📁'],['AgenOS_8.3.pdf','📄'],['Screenshot_2026.png','🖼'],['Notiz.txt','📝']];
     el.innerHTML=files.filter(f=>f[0].toLowerCase().includes((filter||'').toLowerCase())).map(f=>`<div class="row" onclick="toast('${f[0]}')"><div class="ci" style="background:#2f9bd6">${f[1]}</div><div class="g">${f[0]}</div></div>`).join('')||'<div class="row"><div class="g" style="color:var(--tx2)">Nichts gefunden</div></div>';
   },
   fileFilter(v){O.renderFiles(v)},
@@ -898,7 +979,7 @@ const O={
       const s=$('#setup');if(s)s.classList.remove('on');
       const l=$('#lock');if(l)l.classList.remove('gone');
       theme();status();home();clock();
-      toast('Willkommen bei AgenOS 8.2');
+      toast('Willkommen bei AgenOS 8.3');
     }
   },
   sp(l){S.lang=l;save();rSetup()},
@@ -911,16 +992,17 @@ O.page=function(p){page=Math.max(0,Math.min(1,p));home()};
   const os=$('#os');if(!os)return;
   let y0=null,x0=0,area=null;
   os.addEventListener('pointerdown',e=>{
+    if(e.target.closest('#cc-hot')||e.target.closest('#nc-hot')||e.target.closest('#sb'))return;
     const r=os.getBoundingClientRect();
     y0=e.clientY;x0=e.clientX-r.left;
-    area=e.clientY<46?(x0>r.width/2?'cc':'nc'):null;
+    area=e.clientY<48?(x0>r.width/2?'cc':'nc'):null;
   });
   window.addEventListener('pointerup',e=>{
     if(y0===null)return;
     const dy=e.clientY-y0;
     const dx=e.clientX-(x0+os.getBoundingClientRect().left);
-    if(area==='cc'&&dy>50)O.cc(1);
-    else if(area==='nc'&&dy>50)O.nc(1);
+    if(area==='cc'&&dy>30)O.cc(1);
+    else if(area==='nc'&&dy>30)O.nc(1);
     else if(dy<-60&&($('#cc').classList.contains('on')||$('#nc').classList.contains('on'))){O.cc(0);O.nc(0)}
     else if(!open&&Math.abs(dx)>60&&$('#lock').classList.contains('gone')){
       if(dx<-60&&page<1)O.page(1);
@@ -933,6 +1015,12 @@ O.page=function(p){page=Math.max(0,Math.min(1,p));home()};
     let ny=null;
     ncEl.addEventListener('pointerdown',e=>{ny=e.clientY});
     ncEl.addEventListener('pointerup',e=>{if(ny!==null&&ny-e.clientY>40)O.nc(0);ny=null});
+  }
+  const ccEl=$('#cc');
+  if(ccEl){
+    let cy=null;
+    ccEl.addEventListener('pointerdown',e=>{cy=e.clientY});
+    ccEl.addEventListener('pointerup',e=>{if(cy!==null&&cy-e.clientY>40)O.cc(0);cy=null});
   }
   const lk=$('#lock');
   if(lk){
