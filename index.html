@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>AgenOS 8.0</title>
+<title>AgenOS 8.5</title>
 <meta name="claude:search" content="Handy-Betriebssystem-Simulation im ColorOS-Stil mit Sperrbildschirm-Editor, Kontrollzentrum in Liquid Glass, Einstellungen und Software-Update-Animation. Man kann Hintergründe wechseln, Apps öffnen und das Gerät einrichten. Sieht aus wie ein Android-Smartphone mit ColorOS.">
 <style>
 :root{--acc:#1ec27a;--bg:#f2f3f7;--tx:#14151a;--tx2:#7a7c86;--card:#fff;--line:rgba(0,0,0,.06);--rad:22px;--fs:1;
@@ -254,28 +254,61 @@ body.dk .tbr i,.dkw .tbr i{background:rgba(255,255,255,.18)}
 #fv{position:absolute;inset:0;background:#000;z-index:50;display:flex;flex-direction:column;opacity:0;transform:scale(.96);transition:opacity .3s,transform .4s var(--sp)}#fv.on{opacity:1;transform:none}
 #fv img,#fv video{flex:1;min-height:0;width:100%;object-fit:contain;animation:fi .35s both}.fvt{display:flex;align-items:center;gap:10px;padding:52px 16px 8px;color:#fff;text-align:center}
 .fvb{display:flex;justify-content:space-around;padding:10px 24px;margin:12px 22px 34px;border-radius:30px;background:rgba(255,255,255,.12);backdrop-filter:blur(26px);-webkit-backdrop-filter:blur(26px);border:1px solid rgba(255,255,255,.2)}.fvb button{background:none;border:0;color:#fff;font-size:1.5rem;cursor:pointer;padding:6px 14px;transition:transform .25s var(--bn)}.fvb button:active{transform:scale(.85)}
+:root{--g1:rgba(255,255,255,.3);--g2:rgba(255,255,255,.07);--gb:rgba(255,255,255,.4);--gt:#fff;--gh:rgba(255,255,255,.85)}
+body.dk{--g1:rgba(255,255,255,.2);--g2:rgba(255,255,255,.04);--gb:rgba(255,255,255,.24);--gh:rgba(255,255,255,.6)}
+.gl{color:var(--gt);background:radial-gradient(130% 90% at 12% -15%,rgba(255,255,255,.42),transparent 48%),linear-gradient(135deg,var(--g1),var(--g2) 55%,var(--g1));backdrop-filter:blur(16px) saturate(200%) brightness(1.08);-webkit-backdrop-filter:blur(16px) saturate(200%) brightness(1.08);border:1px solid var(--gb);box-shadow:inset 2px 2px 1px -1px var(--gh),inset -2px -2px 1px -1px rgba(255,255,255,.3),inset 0 0 26px rgba(255,255,255,.07),0 18px 38px -18px rgba(0,0,0,.5)}
+.lq{backdrop-filter:url(#liq) blur(7px) saturate(200%) brightness(1.08)}
+.tbr{bottom:34px;background:radial-gradient(130% 90% at 12% -20%,rgba(255,255,255,.75),transparent 52%),linear-gradient(145deg,rgba(255,255,255,.6),rgba(255,255,255,.28));backdrop-filter:blur(22px) saturate(210%);backdrop-filter:url(#liq) blur(8px) saturate(210%) brightness(1.06);box-shadow:inset 2px 2px 1px -1px #fff,inset -2px -2px 1px -1px rgba(255,255,255,.5),0 20px 40px -16px rgba(0,0,0,.4)}
+body.dk .tbr,.dkw .tbr{background:radial-gradient(130% 90% at 12% -20%,rgba(255,255,255,.3),transparent 52%),linear-gradient(145deg,rgba(255,255,255,.16),rgba(255,255,255,.04))}
+body.perf .gl,body.perf .tbr,body.perf .lq,body.perf #cc,body.perf #nc,body.perf #drawer,body.perf #pinl{backdrop-filter:blur(10px) saturate(150%)!important;-webkit-backdrop-filter:blur(10px) saturate(150%)!important}
+.win,#cc,#nc,#drawer{contain:layout style}
+.win{transform:scale(.3);transition:transform .55s var(--sp),opacity .28s,border-radius .55s var(--sp)}
+#cc,#nc{background:rgba(20,22,30,.3)}
+body:not(.dk) #cc,body:not(.dk) #nc{background:rgba(238,242,250,.4);color:#12131a;--gt:#12131a;--g1:rgba(255,255,255,.78);--g2:rgba(255,255,255,.3);--gb:rgba(255,255,255,.9);--gh:#fff}
+body:not(.dk) #cc .gl,body:not(.dk) #nc .gl{box-shadow:inset 2px 2px 1px -1px #fff,inset -2px -2px 1px -1px rgba(255,255,255,.6),0 14px 30px -16px rgba(40,50,80,.35)}
+#cc .cm button,#cc .ct,#cc .qt,#cc .ch b,#nc .ch b{color:var(--gt)}
+#cc svg{display:block}.cb svg{width:24px;height:24px}.cb{color:var(--gt)}.cb.on{color:#fff}
+body:not(.dk) #cc .cb{background:rgba(20,26,40,.09)}body:not(.dk) #cc .cb.on{background:var(--acc)}
+.sl i{background:var(--acc)}.sl b{color:#fff;mix-blend-mode:normal;display:flex}
+.sm div{display:grid;place-items:center;color:var(--gt)}.sm div.on{background:var(--acc);color:#fff}
+.qt{gap:6px;color:var(--gt)}.qt span{font-size:.64rem;font-weight:600}.qt.on{color:#fff}
+.mc .mi{display:flex;opacity:.85}.grab:after{background:var(--gt);opacity:.6}
+.ch .ct{width:38px;height:38px}
+#edge{position:absolute;left:0;right:0;bottom:0;height:30px;z-index:590;touch-action:none}
+.bar{pointer-events:none}
+.wp:after{content:"";position:absolute;inset:0;background:rgba(0,0,0,0);transition:background .6s}body.dk .wp:after{background:rgba(0,0,0,.28)}
+#os.tt *{transition:background-color .5s,color .5s,border-color .5s!important}
+.pgin{animation:fi .5s var(--sp) both}
+.row:active,.btn:active{transform:scale(.985)}
+.ar{text-align:center;padding:6px 0 18px}.ar h2{font-size:1.7rem;letter-spacing:-.5px}.ar p{color:var(--tx2);font-size:.88rem;margin-top:6px;line-height:1.45;padding:0 16px}
+.orb{width:112px;height:112px;margin:8px auto 16px;border-radius:50%;background:conic-gradient(from 0deg,#8b5cf6,#2f7cf6,#1ec27a,#ff7eb3,#8b5cf6);animation:spn 7s linear infinite;box-shadow:0 0 56px rgba(139,92,246,.5);position:relative}
+.orb:after{content:"";position:absolute;inset:14px;border-radius:50%;background:radial-gradient(circle at 35% 30%,rgba(255,255,255,.85),rgba(255,255,255,.1) 60%);backdrop-filter:blur(6px)}@keyframes spn{to{transform:rotate(360deg)}}
+#dlg{z-index:250;display:grid;place-items:center;background:rgba(0,0,0,.3);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .3s}#dlg.on{opacity:1;pointer-events:auto}
+.dbox{width:78%;max-width:320px;padding:26px 22px 20px;border-radius:34px;text-align:center;transform:scale(.8) translateY(20px);transition:transform .55s var(--bn);color:var(--tx);background:radial-gradient(120% 80% at 10% -10%,rgba(255,255,255,.9),transparent 55%),linear-gradient(145deg,rgba(255,255,255,.82),rgba(240,243,250,.62));backdrop-filter:blur(30px) saturate(200%);-webkit-backdrop-filter:blur(30px) saturate(200%);border:1px solid rgba(255,255,255,.8);box-shadow:inset 2px 2px 1px -1px #fff,0 30px 60px -20px rgba(0,0,0,.5)}
+#dlg.on .dbox{transform:none}body.dk .dbox{background:radial-gradient(120% 80% at 10% -10%,rgba(255,255,255,.25),transparent 55%),linear-gradient(145deg,rgba(70,72,86,.78),rgba(30,31,40,.7));border-color:rgba(255,255,255,.2)}
+.dic{width:54px;height:54px;margin:0 auto 12px;border-radius:18px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,#8b5cf6,#2f7cf6)}.dbox h3{font-size:1.2rem;margin-bottom:6px}.dbox p{color:var(--tx2);font-size:.92rem;line-height:1.45;margin-bottom:18px}
 </style>
 </head>
 <body>
-<div id="os">
-<div id="home" class="layer"><div class="wp"></div><div id="hm"><div id="hs"><div class="pg"><div id="wd" class="gl"></div><div id="grid"></div></div><div class="pg"><div id="wd2" class="gl"></div><div id="grid2"></div></div></div></div><div id="dots"></div><div id="dock" class="gl"></div></div><div id="drawer" class="layer"><input placeholder="Apps suchen" oninput="O.dq(this.value)"><div id="dgrid"></div></div>
+<div id="os"><svg width="0" height="0" style="position:absolute"><filter id="liq" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".012 .02" numOctaves="2" seed="3" result="n"/><feGaussianBlur in="n" stdDeviation="2" result="b"/><feDisplacementMap in="SourceGraphic" in2="b" scale="20" xChannelSelector="R" yChannelSelector="G"/></filter></svg>
+<div id="home" class="layer"><div class="wp"></div><div id="hm"><div id="hs"><div class="pg"><div id="wd" class="gl"></div><div id="grid"></div></div><div class="pg"><div id="wd2" class="gl"></div><div id="grid2"></div></div></div></div><div id="dots"></div><div id="dock" class="gl lq"></div></div><div id="drawer" class="layer"><input placeholder="Apps suchen" oninput="O.dq(this.value)"><div id="dgrid"></div></div>
 <div id="lock" class="layer"><div class="wp"></div><div class="sc"></div><div id="lkc"></div>
 <div class="lkb gl" id="lkt" style="left:36px" data-a="torch">🔦</div><div class="lkb gl" style="right:36px" data-a="cam">📷</div><div id="lh">Nach oben wischen · Gedrückt halten zum Anpassen</div></div>
 <div id="sb"><div onclick="O.nc(1)"><span id="st">9:41</span></div><div id="sbr" onclick="O.cc(1)"></div></div>
 <div id="wins"></div>
 <div id="cc" class="layer"></div><div id="nc" class="layer"></div>
 <div id="lked" class="layer"></div>
-<div id="pinl" class="layer"></div><div id="toast" class="gl"></div>
+<div id="pinl" class="layer"></div><div id="dlg" class="layer"></div><div id="toast" class="gl"></div>
 <div class="bar" onclick="O.home()"></div>
 <div id="setup" class="layer"><div class="si"><div class="sb2" id="sbody"></div><div class="sdots" id="sdots"></div><button class="btn" id="snext" onclick="O.sNext()">Starten</button></div></div>
-<div id="boot"><div class="bi"><h1><b>Agen</b>OS <em>8.0</em></h1><div class="bb"><i id="bf"></i></div></div></div>
-<div id="dim"></div>
+<div id="boot"><div class="bi"><h1><b>Agen</b>OS <em>8.5</em></h1><div class="bb"><i id="bf"></i></div></div></div>
+<div id="edge"></div><div id="dim"></div>
 </div>
 <script>
 (function(){"use strict";
-const $=s=>document.querySelector(s),VER='8.0',BLD='AGN-8.0.0.412(EX01)';
+const $=s=>document.querySelector(s),VER='8.5',BLD='AGN-8.5.0.412(EX01)';
 const D={wifi:1,bt:0,air:0,data:1,dark:0,dnd:0,torch:0,rot:0,saver:0,loc:0,hot:0,bright:85,vol:50,acc:'#1ec27a',wp:5,fs:100,h24:1,
-name:'AgenPhone 1',notes:'Willkommen bei AgenOS 8.0',notif:[['💬','Mira','Sind die Geräte raus?'],['⚙️','System','AgenOS 8.0 ist installiert']],
+name:'AgenPhone 1',notes:'Willkommen bei AgenOS 8.5',notif:[['💬','Mira','Sind die Geräte raus?'],['⚙️','System','AgenOS 8.5 ist installiert']],
 cam:'ask',setupDone:0,lang:'de',inst:['calc','notes','clock','weather','files','music'],sound:'ring',net:'5g',auto:1,
 lk:{st:0,col:'#ffffff',wt:200,date:1},cq:['dark','dnd','torch','loc','rot','saver','hot','shot']};
 let S;try{S=Object.assign({},D,JSON.parse(localStorage.getItem('agen80')||'{}'))}catch(e){S=Object.assign({},D)}
@@ -297,7 +330,7 @@ let bat={l:87,c:0};
 try{if(navigator.getBattery)navigator.getBattery().then(b=>{const u=()=>{bat={l:Math.round(b.level*100),c:b.charging};status()};u();b.onlevelchange=b.onchargingchange=u})}catch(e){}
 /* STATUS */
 const I={
-wifi:'<svg width="17" height="13" viewBox="0 0 17 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M1 4.2C3.1 2.2 5.4 1.2 8.5 1.2s5.4 1 8.0 3"/><path d="M3.4 6.8C4.7 5.5 6.4 4.8 8.5 4.8s3.8.7 5.1 2"/><circle cx="8.5" cy="10.6" r="1.2" fill="currentColor"/></svg>',
+wifi:'<svg width="17" height="13" viewBox="0 0 17 13" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M1 4.2C3.1 2.2 5.4 1.2 8.5 1.2s5.4 1 7.5 3"/><path d="M3.4 6.8C4.7 5.5 6.4 4.8 8.5 4.8s3.8.7 5.1 2"/><circle cx="8.5" cy="10.6" r="1.2" fill="currentColor"/></svg>',
 sig:'<svg width="17" height="13" viewBox="0 0 17 13" fill="currentColor">'+[0,1,2,3].map(i=>`<rect x="${i*4.2+.5}" y="${9-i*2.6}" width="2.8" height="${4+i*2.6}" rx="1"/>`).join('')+'</svg>',
 bt:'<svg width="10" height="13" viewBox="0 0 11 13" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5.5 1v11M5.5 1l3 2.6-6 5.8M5.5 12l3-2.6-6-5.8"/></svg>',
 dnd:'<svg width="12" height="12" viewBox="0 0 13 13"><path d="M9.8 8.4A4.4 4.4 0 0 1 4.6 3.2a4.6 4.6 0 1 0 5.2 5.2Z" fill="currentColor"/></svg>',
@@ -308,7 +341,7 @@ $('#sbr').innerHTML=(S.dnd?I.dnd:'')+(S.loc?I.loc:'')+(S.bt?I.bt:'')+(S.air?'<sp
 /* THEME */
 function theme(){const r=document.documentElement.style;r.setProperty('--acc',S.acc);r.setProperty('--fs',S.fs/100);
 document.querySelectorAll('.wp').forEach(e=>e.style.background=WPS[S.wp]||WPS[0]);
-document.body.classList.toggle('dk',!!S.dark);$('#dim').style.opacity=(1-(.35+S.bright/100*.65)).toFixed(2);
+if(S.autoTheme)S.dark=matchMedia('(prefers-color-scheme: dark)').matches?1:0;if(document.body._d!==!!S.dark){const o=$('#os');if(document.body._d!==undefined){o.classList.add('tt');setTimeout(()=>o.classList.remove('tt'),650)}document.body._d=!!S.dark}document.body.classList.toggle('dk',!!S.dark);document.body.classList.toggle('perf',!!S.perf);$('#dim').style.opacity=(1-(.35+S.bright/100*.65)).toFixed(2);
 const dk=!!open&&!S.dark&&!['cam','photos','weather'].includes(open);$('#sb').classList.toggle('dk',dk);$('.bar').classList.toggle('dk',dk);save()}
 function clock(){const d=new Date(),L=S.lk;let h=d.getHours();if(!S.h24)h=h%12||12;h=String(h).padStart(S.h24?2:1,'0');const m=String(d.getMinutes()).padStart(2,'0');
 const st=`color:${L.col};font-weight:${L.wt}`,date=d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
@@ -324,19 +357,20 @@ $('#grid').innerHTML=L.slice(0,8).map(ic).join('');$('#grid2').innerHTML=L.slice
 $('#wd2').innerHTML=`<div><small>Akku</small><b>${bat.l}%</b><small>${bat.c?'Lädt':'Im Betrieb'}</small></div><div style="text-align:right"><small>Galerie</small><b>${PHOTOS.length||'–'}</b><small>Medien</small></div>`;hpos();
 $('#dock').innerHTML=DOCK.map(a=>`<div class="ap" onclick="O.app('${a[0]}')"><div class="ic" style="background:${a[3]}">${a[2]}</div></div>`).join('')}
 /* CONTROL CENTER */
-const QM={dark:['🌓','Dunkel','dark'],dnd:['🌙','Nicht stören','dnd'],torch:['🔦','Lampe','torch'],loc:['📍','Standort','loc'],rot:['🔄','Rotation','rot'],saver:['🔋','Sparmodus','saver'],hot:['📡','Hotspot','hot'],shot:['✂️','Screenshot',null],share:['📤','Quick Share',null],wallet:['💳','Wallet',null],dev:['📱','Geräte',null]};
+const IC={"wifi": "<path d=\"M2 8.8a15 15 0 0 1 20 0M5 12.4a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0\"/><circle cx=\"12\" cy=\"19.4\" r=\"1\" fill=\"currentColor\"/>", "bt": "<path d=\"M7 7l10 10-5 4.5v-19L17 7 7 17\"/>", "data": "<path d=\"M8 20V6m0 0L4.5 9.5M8 6l3.5 3.5M16 4v14m0 0l-3.5-3.5M16 18l3.5-3.5\"/>", "air": "<path d=\"M10.5 3.5a1.5 1.5 0 0 1 3 0V9l8 4.5v2L13.5 13v4.5l2 1.5v1.5L12 19.5l-3.5 1V19l2-1.5V13l-8 2.5v-2L10.5 9z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8\"/>", "vol": "<path d=\"M4 9.5v5h3.5L13 19V5L7.5 9.5zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12\"/>", "bell": "<path d=\"M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0\"/>", "vib": "<rect x=\"8\" y=\"4\" width=\"8\" height=\"16\" rx=\"2\"/><path d=\"M4 8v8M20 8v8M1.5 10.5v3M22.5 10.5v3\"/>", "mute": "<path d=\"M6 16v-5a6 6 0 0 1 9-5.2M18 11.5V16l1.5 2H8M3 3l18 18M10 20.5a2 2 0 0 0 4 0\"/>", "moon": "<path d=\"M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z\"/>", "torch": "<path d=\"M8 3h8l-1 5H9zM9 8h6v3l-1 2v8h-4v-8l-1-2z\"/>", "loc": "<path d=\"M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z\"/><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"/>", "rot": "<path d=\"M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5L20 15M20 20v-5h-5\"/>", "bat": "<rect x=\"3\" y=\"7\" width=\"16\" height=\"10\" rx=\"2.5\"/><path d=\"M21.5 10.5v3M7 12h5\"/>", "hot": "<path d=\"M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M5.5 18.5a9 9 0 0 1 0-13M18.5 5.5a9 9 0 0 1 0 13\"/><circle cx=\"12\" cy=\"12\" r=\"1.2\" fill=\"currentColor\"/>", "shot": "<circle cx=\"6\" cy=\"6.5\" r=\"2.5\"/><circle cx=\"6\" cy=\"17.5\" r=\"2.5\"/><path d=\"M8 8l12 9M8 16L20 7\"/>", "share": "<path d=\"M12 15V3m0 0L8 7m4-4l4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7\"/>", "wallet": "<rect x=\"3\" y=\"6\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"M3 10h18M16.5 15h1\"/>", "dev": "<rect x=\"7\" y=\"2.5\" width=\"10\" height=\"19\" rx=\"2.5\"/><path d=\"M11 18.5h2\"/>", "dark": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 3.5v17a8.5 8.5 0 0 0 0-17z\" fill=\"currentColor\"/>", "prev": "<path d=\"M18 5v14L9 12zM6 5v14\"/>", "play": "<path d=\"M7 4.5v15l12-7.5z\" fill=\"currentColor\"/>", "pause": "<path d=\"M8 5v14M16 5v14\" stroke-width=\"3\"/>", "next": "<path d=\"M6 5v14l9-7zM18 5v14\"/>", "sliders": "<path d=\"M4 7h10M18 7h2M4 17h2M10 17h10\"/><circle cx=\"16\" cy=\"7\" r=\"2\"/><circle cx=\"8\" cy=\"17\" r=\"2\"/>", "trash": "<path d=\"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13\"/>", "note": "<path d=\"M9 18V5l11-2v13\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\"/><circle cx=\"17.5\" cy=\"16\" r=\"2.5\"/>", "pen": "<path d=\"M4 20l4-1 11-11-3-3L5 16zM14 6l3 3\"/>", "doc": "<path d=\"M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6\"/>", "chat": "<path d=\"M4 5h16v11H9l-5 4z\"/>", "img": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\"/><circle cx=\"9\" cy=\"10\" r=\"1.8\"/><path d=\"M4 18l5-5 4 4 3-3 4 4\"/>", "mic": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/>", "spark": "<path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z\"/>", "cam": "<path d=\"M4 8h3l2-3h6l2 3h3v12H4z\"/><circle cx=\"12\" cy=\"13.5\" r=\"3.5\"/>"};const ico=(n,z=22)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+const QM={dark:[ico('dark'),'Dunkel','dark'],dnd:[ico('moon'),'Nicht stören','dnd'],torch:[ico('torch'),'Lampe','torch'],loc:[ico('loc'),'Standort','loc'],rot:[ico('rot'),'Rotation','rot'],saver:[ico('bat'),'Sparmodus','saver'],hot:[ico('hot'),'Hotspot','hot'],shot:[ico('shot'),'Screenshot',null],share:[ico('share'),'Quick Share',null],wallet:[ico('wallet'),'Wallet',null],dev:[ico('dev'),'Geräte',null]};
 const mus={on:0,i:0,l:['Ambient Horizon','Violet Signal','Night Mode','Deep Space']};
 function cc(){const d=new Date();
-$('#cc').innerHTML=`<div class="cw"><div class="ch"><b>${d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'})}</b><div style="display:flex;gap:8px"><div class="ct gl" onclick="O.app('settings');O.cc(0)">⚙</div></div></div>
-<div class="c2"><div class="cn gl">${[['wifi','📶'],['bt','ᛒ'],['data','📡'],['air','✈️']].map(a=>`<div class="cb ${S[a[0]]?'on':''}" onclick="O.set('${a[0]}')">${a[1]}</div>`).join('')}</div>
-<div class="cm gl"><div class="mc"><span style="font-size:1.4rem">🎵</span><span style="opacity:.6">📡</span></div><div><b>${mus.on?mus.l[mus.i]:'Nicht aktiv'}</b><small>${mus.on?'Agen Waves':'Wiedergabe starten'}</small></div><div class="mc"><button onclick="O.mp(-1)">⏮</button><button onclick="O.mt()">${mus.on?'⏸':'▶'}</button><button onclick="O.mp(1)">⏭</button></div></div></div>
-<div class="sl gl" data-k="bright"><i style="width:${S.bright}%"></i><b>☀️</b></div>
-<div class="sl gl" data-k="vol"><i style="width:${S.vol}%"></i><b>🔊</b></div>
-<div class="sm gl">${[['ring','🔔'],['vib','📳'],['silent','🔕']].map(a=>`<div class="${S.sound===a[0]?'on':''}" onclick="O.snd('${a[0]}')">${a[1]}</div>`).join('')}</div>
-<div class="cq">${S.cq.filter(k=>QM[k]).map(k=>{const m=QM[k];return`<div class="qt gl ${m[2]&&S[m[2]]?'on':''}" onclick="O.q('${k}')"><span>${m[0]}</span>${m[1]}</div>`}).join('')}</div></div>`;
+$('#cc').innerHTML=`<div class="cw"><div class="ch"><b>${d.toLocaleDateString('de-DE',{weekday:'short',day:'numeric',month:'short'})}</b><div class="ct gl" onclick="O.app('settings');O.cc(0)">${ico('sliders',18)}</div></div>
+<div class="c2"><div class="cn gl lq">${[['wifi','wifi'],['bt','bt'],['data','data'],['air','air']].map(a=>`<div class="cb ${S[a[0]]?'on':''}" onclick="O.set('${a[0]}')">${ico(a[1],24)}</div>`).join('')}</div>
+<div class="cm gl lq"><div class="mc"><span class="mi">${ico('note',22)}</span></div><div><b>${mus.on?mus.l[mus.i]:'Nicht aktiv'}</b><small>${mus.on?'Agen Waves':'Wiedergabe starten'}</small></div><div class="mc"><button onclick="O.mp(-1)">${ico('prev',20)}</button><button onclick="O.mt()">${ico(mus.on?'pause':'play',22)}</button><button onclick="O.mp(1)">${ico('next',20)}</button></div></div></div>
+<div class="sl gl" data-k="bright"><i style="width:${S.bright}%"></i><b>${ico('sun',22)}</b></div>
+<div class="sl gl" data-k="vol"><i style="width:${S.vol}%"></i><b>${ico('vol',22)}</b></div>
+<div class="sm gl">${[['ring','bell'],['vib','vib'],['silent','mute']].map(a=>`<div class="${S.sound===a[0]?'on':''}" onclick="O.snd('${a[0]}')">${ico(a[1],22)}</div>`).join('')}</div>
+<div class="cq">${S.cq.filter(k=>QM[k]).map(k=>{const m=QM[k];return`<div class="qt gl ${m[2]&&S[m[2]]?'on':''}" onclick="O.q('${k}')">${m[0]}<span>${m[1]}</span></div>`}).join('')}</div></div>`;
 $('#cc').querySelectorAll('.sl').forEach(v=>{const set=e=>{const r=v.getBoundingClientRect();let p=Math.round(100*(e.clientX-r.left)/r.width);p=Math.max(5,Math.min(100,p));S[v.dataset.k]=p;v.firstChild.style.width=p+'%';if(v.dataset.k==='bright')theme()};
 v.onpointerdown=e=>{try{v.setPointerCapture(e.pointerId)}catch(_){}set(e);v.onpointermove=set};v.onpointerup=()=>{v.onpointermove=null;save()}})}
-function nc(){$('#nc').innerHTML=`<div class="cw"><div class="ch"><b>Mitteilungen</b><div class="ct gl" onclick="O.clr()">🗑</div></div>`+(S.notif.map(n=>`<div class="nt gl"><div class="ci">${n[0]}</div><div><b>${n[1]}</b><div style="opacity:.8;font-size:.85rem">${n[2]}</div></div></div>`).join('')||'<p style="opacity:.6;text-align:center;margin-top:60px">Keine Mitteilungen</p>')+'</div>'}
+function nc(){$('#nc').innerHTML=`<div class="cw"><div class="ch"><b>Mitteilungen</b><div class="ct gl" onclick="O.clr()">${ico('trash',18)}</div></div>`+(S.notif.map(n=>`<div class="nt gl"><div class="ci">${n[0]}</div><div><b>${n[1]}</b><div style="opacity:.8;font-size:.85rem">${n[2]}</div></div></div>`).join('')||'<p style="opacity:.6;text-align:center;margin-top:60px">Keine Mitteilungen</p>')+'</div>'}
 /* SETTINGS */
 const tg=k=>`<div class="tg ${S[k]?'on':''}"></div>`;
 const tog=(k,i,l,s)=>`<div class="row" onclick="O.set('${k}')"><div class="ci">${i}</div><div class="g">${l}${s?`<div class="s">${s}</div>`:''}</div>${tg(k)}</div>`;
@@ -345,24 +379,24 @@ const rng=(l,k,min,max,u)=>`<div style="padding:14px 16px">${l}<b style="float:r
 const U={st:'idle',t:''};
 function specs(){let ua={};try{ua=navigator.userAgentData||{}}catch(e){}let gpu='N/A';try{const c=document.createElement('canvas'),gl=c.getContext('webgl');if(gl){const x=gl.getExtension('WEBGL_debug_renderer_info');gpu=x?gl.getParameter(x.UNMASKED_RENDERER_WEBGL):gl.getParameter(gl.RENDERER)}}catch(e){}
 return[['Gerätename',S.name],['AgenOS-Version',VER],['Build-Nummer',BLD],['Android-Basis','16'],['Sicherheitspatch','5. Dezember 2026'],['Kernel','6.6.30-agen-lts'],['Modell',ua.model||navigator.platform||'Web Device'],['CPU-Kerne',navigator.hardwareConcurrency||'N/A'],['Arbeitsspeicher',navigator.deviceMemory?navigator.deviceMemory+' GB':'N/A'],['Display',screen.width+' × '+screen.height],['GPU',gpu],['Sprache',navigator.language||'N/A'],['Online',navigator.onLine?'Ja':'Nein']].map(r=>`<div class="spec-row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}
-function updUI(){const m={idle:['Dein Gerät ist auf dem neuesten Stand','Letzte Prüfung: '+(U.t||'heute')],chk:['Suche nach Updates …','Bitte einen Moment Geduld'],ok:['AgenOS 8.0 ist aktuell','Geprüft um '+U.t]}[U.st];
-const mid=U.st==='chk'?'':U.st==='ok'?'<svg viewBox="0 0 56 56"><path d="M12 29l11 11 21-23"/></svg>':'8.0';
+function updUI(){const m={idle:['Dein Gerät ist auf dem neuesten Stand','Letzte Prüfung: '+(U.t||'heute')],chk:['Suche nach Updates …','Bitte einen Moment Geduld'],ok:['AgenOS 8.5 ist aktuell','Geprüft um '+U.t]}[U.st];
+const mid=U.st==='chk'?'':U.st==='ok'?'<svg viewBox="0 0 56 56"><path d="M12 29l11 11 21-23"/></svg>':'8.5';
 return`<div class="uh"><div class="ug"></div><div class="ulogo"><svg class="ur ${U.st}" viewBox="0 0 120 120"><circle class="ub" cx="60" cy="60" r="54"/><circle class="uf" cx="60" cy="60" r="54"/></svg><div class="un">${mid}</div></div>
-<h2 class="uv">Agen<b style="font-weight:300">OS</b> <em>8.0</em></h2><p>${m[0]}<br><span style="opacity:.8">${m[1]}</span></p></div>
+<h2 class="uv">Agen<b style="font-weight:300">OS</b> <em>8.5</em></h2><p>${m[0]}<br><span style="opacity:.8">${m[1]}</span></p></div>
 <button class="btn" ${U.st==='chk'?'disabled':''} onclick="O.chk()">${U.st==='chk'?'Wird geprüft …':'Nach Updates suchen'}</button>
 <div class="sec">Versionsinformationen</div><div class="grp">${[['Version','AgenOS '+VER],['Build-Nummer',BLD],['Android-Basis','16'],['Sicherheitspatch','5. Dezember 2026']].map(r=>`<div class="spec-row"><span>${r[0]}</span><span>${r[1]}</span></div>`).join('')}</div>
-<div class="sec">Neu in AgenOS 8.0</div><div class="grp">${['Neue Kamera: Foto, Video, Panorama, PRO','Fotos-App mit allen Aufnahmen','Wetter, Telefon, Musik, Notizen, Store neu','Mehrere Homescreen-Seiten und App-Drawer','PIN und Fingerabdruck für den Sperrbildschirm'].map(t=>`<div class="row" style="cursor:default;min-height:46px;font-size:.88rem"><span style="color:var(--acc)">●</span><div class="g">${t}</div></div>`).join('')}</div>
+<div class="sec">Neu in AgenOS 8.5</div><div class="grp">${['Aria AI in den Einstellungen','Neues Liquid Glass mit Lichtbrechung','Echter Hell- und Dunkelmodus, auch automatisch','Apps per Wischgeste vom unteren Rand beenden','Performance-Boost für flüssigere Animationen'].map(t=>`<div class="row" style="cursor:default;min-height:46px;font-size:.88rem"><span style="color:var(--acc)">●</span><div class="g">${t}</div></div>`).join('')}</div>
 <div class="grp">${tog('auto','🔄','Automatisch aktualisieren','Über WLAN laden')}</div>`}
 const PG={
 home:()=>['Einstellungen',`<div class="srch">🔍 Einstellungen durchsuchen</div>
 <div class="grp"><div class="row" onclick="O.go('about')"><div class="ci" style="width:54px;height:54px;border-radius:50%;font-size:1.4rem">A</div><div class="g"><b style="font-size:1.1rem">${S.name}</b><div class="s">AgenOS ${VER} · Agen ID</div></div><span style="opacity:.35">›</span></div>
-${nav('update','⬆️','Softwareupdate','AgenOS '+VER+' · aktuell','#1ec27a')}</div>
+${nav('update','⬆️','Softwareupdate','AgenOS '+VER+' · aktuell','#1ec27a')}</div><div class="grp"><div class="row" onclick="O.go('aria')"><div class="ci" style="background:linear-gradient(140deg,#8b5cf6,#2f7cf6)">${ico('spark',18)}</div><div class="g">Aria AI<div class="s">Intelligente Assistenz</div></div><span style="opacity:.35">›</span></div></div>
 <div class="grp">${nav('conn','📡','Verbindungen','WLAN, Bluetooth, Mobilfunk','#2f7cf6')}${nav('display','☀️','Display & Helligkeit','Dunkelmodus, Schrift','#6e5ce6')}${nav('style','🎨','Hintergrund & Stil','Hintergründe, Akzentfarbe','#bf5af2')}
 <div class="row" onclick="O.lockEdit()"><div class="ci" style="background:#ff7a45">🔒</div><div class="g">Sperrbildschirm<div class="s">Uhr, Farbe, Hintergrund</div></div><span style="opacity:.35">›</span></div>${nav('cc','🎛️','Kontrollzentrum','Kacheln & Reihenfolge','#00a6a6')}</div>
 <div class="grp">${nav('sound','🔊','Töne & Haptik','','#ff375f')}${nav('battery','🔋','Batterie',bat.l+'%','#34c759')}${nav('privacy','🔐','Datenschutz','','#2f7cf6')}${nav('about','ℹ️','Über das Gerät','AgenOS '+VER,'#8e8e93')}</div>`],
 conn:()=>['Verbindungen',`<div class="grp">${tog('wifi','📶','WLAN',S.wifi?'Agen_Home_5G':'')}${tog('bt','ᛒ','Bluetooth','')}${tog('data','📡','Mobile Daten','')}${tog('air','✈️','Flugmodus','')}${tog('hot','📡','Hotspot','')}${tog('loc','📍','Standort','')}</div>
 <div class="grp"><div class="row" onclick="O.net()"><div class="ci" style="background:#30d158">📶</div><div class="g">Netzmodus<div class="s">${S.net.toUpperCase()}</div></div></div></div>`],
-display:()=>['Display',`<div class="grp">${rng('Helligkeit','bright',10,100,'%')}${rng('Schriftgröße','fs',85,130,'%')}</div><div class="grp">${tog('dark','🌓','Dunkelmodus','')}${tog('h24','🕐','24-Stunden-Format','')}${tog('rot','🔄','Automatisch drehen','')}</div><div class="grp">${nav('sec','🔐','Sperrbildschirm & Sicherheit',S.pin?'PIN aktiv':'Keine Sperre','#ff7a45')}</div>`],
+display:()=>['Display',`<div class="grp">${rng('Helligkeit','bright',10,100,'%')}${rng('Schriftgröße','fs',85,130,'%')}</div><div class="grp">${tog('dark','🌓','Dunkelmodus',S.autoTheme?'Folgt dem System':'')}${tog('autoTheme','🌗','Automatisch (System)','Hell oder Dunkel wie das Gerät')}${tog('perf','⚡','Performance-Boost','Leichtere Effekte für flüssigere Animationen')}${tog('h24','🕐','24-Stunden-Format','')}${tog('rot','🔄','Automatisch drehen','')}</div><div class="grp">${nav('sec','🔐','Sperrbildschirm & Sicherheit',S.pin?'PIN aktiv':'Keine Sperre','#ff7a45')}</div>`],
 style:()=>['Hintergrund & Stil',`<div class="sec">Hintergrund</div><div class="grp"><div class="wps">${WPS.map((w,i)=>`<i class="${S.wp==i?'on':''}" style="background:${w}" onclick="O.wp(${i})"></i>`).join('')}</div></div>
 <div class="sec">Akzentfarbe</div><div class="grp"><div class="sw">${ACC.map(c=>`<i class="${S.acc==c?'on':''}" style="background:${c}" onclick="O.acc('${c}')"></i>`).join('')}</div></div>`],
 cc:()=>['Kontrollzentrum',`<div class="sec">Aktive Kacheln</div><div class="grp">${S.cq.filter(k=>QM[k]).map(k=>`<div class="row" style="cursor:default"><div class="ci">${QM[k][0]}</div><div class="g">${QM[k][1]}</div><button class="bk" style="width:30px;height:30px;font-size:.8rem" onclick="O.mv('${k}',-1)">↑</button><button class="bk" style="width:30px;height:30px;font-size:.8rem" onclick="O.mv('${k}',1)">↓</button><button class="bk" style="width:30px;height:30px;font-size:.8rem" onclick="O.cqd('${k}')">✕</button></div>`).join('')}</div>
@@ -371,7 +405,7 @@ sound:()=>['Töne & Haptik',`<div class="grp">${rng('Lautstärke','vol',0,100,'%
 battery:()=>['Batterie',`<div class="grp" style="padding:24px;text-align:center"><div style="font-size:3.2rem;font-weight:300">${bat.l}%</div><div style="color:var(--tx2)">${bat.c?'Wird geladen ⚡':'Entlädt'}</div><div class="prog"><i style="width:${bat.l}%"></i></div></div><div class="grp">${tog('saver','🔋','Energiesparmodus','')}</div>`],
 privacy:()=>['Datenschutz',`<div class="grp">${tog('loc','📍','Standortdienste','')}<div class="row" onclick="O.camp()"><div class="ci">📷</div><div class="g">Kamerazugriff<div class="s">${S.cam==='deny'?'Verweigert':S.cam==='ok'?'Erlaubt':'Nachfragen'}</div></div></div></div>`],
 update:()=>['Softwareupdate',updUI()],
-about:()=>['Über das Gerät',`<div style="text-align:center;padding:6px 0 20px"><div style="font-size:2.6rem;font-weight:700;letter-spacing:-1.5px">Agen<span style="font-weight:300">OS</span> <span style="color:var(--acc)">8.0</span></div><div style="color:var(--tx2);font-size:.85rem">Build ${BLD}</div></div>
+about:()=>['Über das Gerät',`<div style="text-align:center;padding:6px 0 20px"><div style="font-size:2.6rem;font-weight:700;letter-spacing:-1.5px">Agen<span style="font-weight:300">OS</span> <span style="color:var(--acc)">8.5</span></div><div style="color:var(--tx2);font-size:.85rem">Build ${BLD}</div></div>
 <div class="grp"><div class="row"><div class="g">Gerätename</div><input value="${S.name}" onchange="O.nm(this.value)" style="background:none;border:0;color:var(--tx);text-align:right;font:inherit;outline:0;width:55%"></div></div>
 <div class="sec">Versionsinformationen</div><div class="grp">${specs()}</div><div class="grp"><div class="row" onclick="O.reset()"><div class="g" style="color:#ff453a">Werkseinstellungen</div></div></div>`]};
 function rSet(){const w=$('#win-settings');if(!w)return;const sc=w.querySelector('.bd'),y=sc?sc.scrollTop:0;const [t,h]=PG[pg]();
@@ -416,7 +450,7 @@ const O={
 app(id){O.clean();O.drawer(0);const a=ALL.find(x=>x[0]===id);let w=$('#win-'+id);if(!w){w=document.createElement('div');w.className='layer win';w.id='win-'+id;$('#wins').appendChild(w)}
 if(open&&open!==id){const o=$('#win-'+open);if(o)o.classList.remove('on')}
 open=id;if(id==='settings'){pg='home';rSet()}else w.innerHTML=(APP[id]||(()=>''))();
-w.classList.toggle('dkw',['cam','photos','weather'].includes(id));requestAnimationFrame(()=>w.classList.add('on'));$('#home').style.transform='scale(.94)';$('#home').style.opacity=0;theme();if(AI[id])setTimeout(AI[id],80)},
+w.style.transformOrigin=LT[0]+'px '+LT[1]+'px';w.classList.toggle('dkw',['cam','photos','weather'].includes(id));requestAnimationFrame(()=>w.classList.add('on'));$('#home').style.transform='scale(.94)';$('#home').style.opacity=0;theme();if(AI[id])setTimeout(AI[id],80)},
 home(){if(open){const o=$('#win-'+open);if(o)o.classList.remove('on');open=null;O.stopCam();O.clean()}$('#home').style.transform='';$('#home').style.opacity=1;O.cc(0);O.nc(0);O.drawer(0);theme()},
 go(p){pg=p;rSet()},
 set(k){S[k]=!S[k];if(k==='air'&&S.air){S.wifi=0;S.bt=0;S.data=0;S.hot=0}if(k==='torch')toast(S.torch?'Taschenlampe an':'Taschenlampe aus');theme();status();clock();if(open==='settings')rSet();cc()},
@@ -468,11 +502,11 @@ $('#bc').innerHTML=`<iframe src="${u.replace(/"/g,'')}" style="width:100%;height
 inst(id){const a=INST.find(x=>x[0]===id);if(S.inst.includes(id))return toast(a[1]+' ist bereits installiert');toast(a[1]+' wird installiert …');setTimeout(()=>{S.inst.push(id);save();home();O.app('store');toast(a[1]+' installiert')},1300)},
 /* setup */
 startSetup(){si=0;$('#setup').classList.add('on');rSetup()},
-sNext(){if(si===2&&!agreed)return toast('Bitte stimme den Bedingungen zu');if(si<ST.length-1){si++;rSetup()}else{S.setupDone=1;save();$('#setup').classList.remove('on');toast('Willkommen bei AgenOS 8.0')}},
+sNext(){if(si===2&&!agreed)return toast('Bitte stimme den Bedingungen zu');if(si<ST.length-1){si++;rSetup()}else{S.setupDone=1;save();$('#setup').classList.remove('on');toast('Willkommen bei AgenOS 8.5')}},
 sp(l){S.lang=l;save();rSetup()},agree(){agreed=agreed?0:1;rSetup()},sw(){S.wifi=1;save();status();rSetup()}
 };
 window.O=O;
-/* ===== AgenOS 8.0 ===== */
+/* ===== AgenOS 8.5 ===== */
 S=Object.assign({pin:null,fp:0,cred:null,al:60,apps:[],todo:[],nts:null,calls:[['Mira',Date.now()-6e5]],snk:0,seeded:0},S);
 const TS={},CNT={},AI={},AI2={};let hp=0,PHOTOS=[],lastAct=Date.now(),pinId=0,pinBuf='',MQ='';
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -565,7 +599,7 @@ CNT.phone=()=>{const t=TS.phone||0;
 APP.phone=()=>shell('phone','Telefon',[['⌨️','Tastatur'],['🕘','Anrufe'],['👤','Kontakte']]);
 O.callN=n=>{S.calls.unshift([n,Date.now()]);S.calls=S.calls.slice(0,20);save();const t=String(n).replace(/[^\d+]/g,'');if(t){try{location.href='tel:'+t}catch(e){}}toast('Anruf: '+n);if(open==='phone'&&TS.phone==1)O.tab2('phone',1)};
 /* ===== NOTIZEN ===== */
-if(!S.nts)S.nts=[{id:1,t:'Willkommen',x:S.notes||'Willkommen bei AgenOS 8.0',fav:0,d:Date.now()}];
+if(!S.nts)S.nts=[{id:1,t:'Willkommen',x:S.notes||'Willkommen bei AgenOS 8.5',fav:0,d:Date.now()}];
 CNT.notes=()=>{const t=TS.notes||0,L=S.nts.filter(n=>t==0||n.fav).sort((a,b)=>b.d-a.d);return`<div class="grp">${L.map(n=>`<div class="row" onclick="O.nOpen(${n.id})"><div class="g"><b>${esc(n.t||'Ohne Titel')}</b><div class="s">${esc((n.x||'Kein weiterer Text').slice(0,60))}</div></div>${n.fav?'⭐':''}</div>`).join('')||'<div class="row" style="cursor:default"><div class="g" style="color:var(--tx2)">Keine Notizen</div></div>'}</div>`};
 APP.notes=()=>shell('notes','Notizen',[['📝','Alle'],['⭐','Favoriten']],'<button class="bk" onclick="O.nNew()">＋</button>');
 Object.assign(O,{nNew(){const n={id:Date.now(),t:'',x:'',fav:0,d:Date.now()};S.nts.push(n);save();O.nOpen(n.id)},
@@ -687,6 +721,31 @@ async pano(){if(CS.pano){CS.pano.stop=1;return}const P=CS.pano={stop:0,f:[]},w=$
  const sw=Math.round(P.f[0].width*.14),H=P.f[0].height,out=document.createElement('canvas');out.width=sw*P.f.length;out.height=H;const x=out.getContext('2d');P.f.forEach((f,i)=>x.drawImage(f,(f.width-sw)/2,0,sw,H,i*sw,0,sw,H));
  shotFlash();clk();const b=await new Promise(r=>out.toBlob(r,'image/jpeg',.88));await mPut({id:Date.now()+'',k:'img',blob:b,t:Date.now(),w:out.width,h:H,fav:0,src:'Panorama'});thumb();toast('Panorama gespeichert')}
 });
+
+/* ===== 8.5 ===== */
+if(S.perf===undefined)S.perf=(navigator.hardwareConcurrency||4)<6?1:0;S.autoTheme=S.autoTheme||0;
+let LT=[240,600];window.addEventListener('pointerdown',e=>{const r=$('#os').getBoundingClientRect();LT=[e.clientX-r.left,e.clientY-r.top]},true);
+$('#lkt').innerHTML=ico('torch',22);document.querySelector('.lkb[data-a="cam"]').innerHTML=ico('cam',22);
+PG.aria=()=>['Aria AI',`<div class="ar"><div class="orb"></div><h2>Aria AI</h2><p>Dein persönlicher Assistent für Schreiben, Zusammenfassen und mehr.</p></div>
+<div class="grp"><div class="row" onclick="O.aria()"><div class="g"><b>Aria AI aktivieren</b><div class="s">Intelligente Funktionen auf deinem Gerät</div></div><div class="tg"></div></div></div>
+<div class="sec">Funktionen</div><div class="grp">${[['Schreibhilfe','Texte umformulieren und korrigieren','pen'],['Zusammenfassungen','Lange Texte in Sekunden erfassen','doc'],['Smarte Antworten','Vorschläge für Nachrichten','chat'],['Bildgenerierung','Bilder aus Beschreibungen','img'],['Sprachassistent','Mit Aria sprechen','mic']].map(f=>`<div class="row" onclick="O.aria()"><div class="ci" style="background:linear-gradient(140deg,#8b5cf6,#2f7cf6)">${ico(f[2],18)}</div><div class="g">${f[0]}<div class="s">${f[1]}</div></div><span style="opacity:.35">›</span></div>`).join('')}</div>`];
+const _go=O.go;
+Object.assign(O,{go(p){_go(p);const b=document.querySelector('#win-settings .bd');if(b){b.classList.remove('pgin');void b.offsetWidth;b.classList.add('pgin')}},
+dlg(t,m){$('#dlg').innerHTML=`<div class="dbox"><div class="dic">${ico('spark',26)}</div><h3>${t}</h3><p>${m}</p><button class="btn" onclick="O.dlgx()">OK</button></div>`;$('#dlg').classList.add('on')},
+dlgx(){$('#dlg').classList.remove('on')},
+aria(){const t=document.querySelector('#win-settings .tg');if(t){t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1100)}setTimeout(()=>O.dlg('Aria AI','Aria AI is not supported in your region.'),380)}});
+/* Wisch-Geste vom unteren Rand */
+(function(){const e=$('#edge');let y0=0,t0=0,id=null,dy=0,w=null;const h=$('#home');
+const reset=()=>{if(w){w.style.transition='transform .5s var(--sp),border-radius .5s,opacity .3s';w.style.transform='';w.style.borderRadius='0';setTimeout(()=>{if(w)w.style.cssText=''},520)}h.style.transition='';h.style.opacity=open?0:1;h.style.transform=open?'scale(.94)':''};
+e.addEventListener('pointerdown',ev=>{y0=ev.clientY;t0=Date.now();id=ev.pointerId;dy=0;try{e.setPointerCapture(id)}catch(_){}w=open?$('#win-'+open):null;if(w){w.style.transition='none';w.style.transformOrigin='50% 100%'}});
+e.addEventListener('pointermove',ev=>{if(id===null)return;dy=Math.max(0,y0-ev.clientY);if(w){const p=Math.min(1,dy/320);w.style.transform=`translateY(${-dy*.3}px) scale(${1-p*.32})`;w.style.borderRadius=p*38+'px';h.style.transition='none';h.style.opacity=p;h.style.transform=`scale(${.94+p*.06})`}});
+e.addEventListener('pointerup',()=>{if(id===null)return;id=null;const v=dy/Math.max(1,Date.now()-t0),lk=!$('#lock').classList.contains('gone');
+ if(lk){if(dy>50)O.unlock();return}
+ if($('#cc').classList.contains('on')||$('#nc').classList.contains('on')){if(dy>30||dy<6){O.cc(0);O.nc(0)}return}
+ if($('#drawer').classList.contains('on')){if(dy>30||dy<6)O.drawer(0);return}
+ if(open&&w){if(dy>110||v>.6||dy<6){w.style.transition='transform .38s var(--sp),opacity .3s,border-radius .38s';w.style.transform='translateY(-5%) scale(.6)';w.style.opacity='0';h.style.transition='';h.style.opacity=1;h.style.transform='';setTimeout(()=>{w.style.cssText='';O.home()},340)}else reset();return}
+ if(dy>70)O.drawer(1);else if(dy<6)O.home()});
+e.addEventListener('pointercancel',()=>{id=null;reset()})})();
 
 /* GESTURES */
 (function(){const os=$('#os');let y0=null,x0=0,area=null;
