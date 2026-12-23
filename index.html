@@ -25,7 +25,7 @@ body.perf .gl,body.perf .tbr,body.perf .lq,body.perf #cc,body.perf #nc,body.perf
 #sb.dk,.bar.dk{color:var(--tx)}
 #sb>div{pointer-events:auto;display:flex;gap:6px;align-items:center}
 #sbr svg{display:block}
-.bar{position:absolute;bottom:7px;left:50%;width:110px;height:4px;margin-left:-55px;border-radius:3px;background:currentColor;color:#fff;opacity:.55;z-index:600;cursor:pointer;pointer-events:none;transition:color .3s}
+.bar{position:absolute;bottom:7px;left:50%;width:134px;height:5px;margin-left:-67px;border-radius:3px;background:currentColor;color:#fff;opacity:.65;z-index:600;cursor:pointer;pointer-events:auto;transition:color .3s,transform .2s}
 #edge{position:absolute;left:0;right:0;bottom:0;height:30px;z-index:590;touch-action:none}
 #lock{z-index:50;color:#fff;touch-action:none;transition:transform .5s var(--sp),opacity .4s}
 #lock.gone{transform:translateY(-100%);opacity:0;pointer-events:none}
@@ -414,7 +414,20 @@ const PG={
   update:()=>['Softwareupdate',updUI()],
   about:()=>['Über das Gerät',`<div class="grp"><div class="spec-row"><span>Gerätename</span><span>${S.name}</span></div><div class="spec-row"><span>Version</span><span>AgenOS ${VER}</span></div><div class="spec-row"><span>TempRoot</span><span>${S.tempRoot?'Aktiv (uid=0 sim)':'Inaktiv'}</span></div></div><div class="grp"><div class="row" onclick="O.reset()"><div class="g" style="color:#ff453a">Werkseinstellungen</div></div></div>`],
   sec:()=>['Sperrbildschirm & Sicherheit',`<div class="grp"><div class="row" onclick="O.pinSet()"><div class="ci" style="background:#2f7cf6">${ico('numpad',18)}</div><div class="g">PIN festlegen</div></div><div class="row" onclick="O.fpToggle()"><div class="ci" style="background:#ff7a45">${ico('finger',18)}</div><div class="g">Fingerabdruck</div></div></div>`],
-  aria:()=>['Aria AI',`<div class="ar"><div class="orb"></div><h2>Aria AI</h2><p>Dein persönlicher Assistent.</p></div>`]
+  aria:()=>['Aria AI',`<div class="ar"><div class="orb"></div><h2>Aria AI</h2><p>Dein persönlicher Assistent in AgenOS ${VER}. Frag nach Systemstatus, Tipps oder steuere dein Gerät.</p></div>
+  <div class="grp" id="aria-chat" style="padding:14px;display:flex;flex-direction:column;gap:10px;min-height:180px;max-height:38vh;overflow:auto">
+    <div class="bub th">Hey! Ich bin Aria. Wie kann ich dir helfen?</div>
+  </div>
+  <div class="tb" style="padding:10px 0 0">
+    <input id="aria-in" placeholder="Nachricht an Aria…" onkeydown="if(event.key==='Enter')O.ariaSend()">
+    <button onclick="O.ariaSend()">↑</button>
+  </div>
+  <div class="sec">Schnellaktionen</div>
+  <div class="grp">
+    <div class="row" onclick="O.ariaQuick('Wie ist mein Akkustand?')"><div class="g">Akkustand prüfen</div></div>
+    <div class="row" onclick="O.ariaQuick('Schalte Dunkelmodus um')"><div class="g">Dunkelmodus umschalten</div></div>
+    <div class="row" onclick="O.ariaQuick('Zeig TempRoot Status')"><div class="g">TempRoot Status</div></div>
+  </div>`]
 };
 function rSet(){const w=$('#win-settings');if(!w)return;const [t,h]=PG[pg]();w.innerHTML=`<div class="hd">${pg!=='home'?'<button class="bk" onclick="O.go(\'home\')">‹</button>':''}<h1>${t}</h1></div><div class="bd">${h}</div>`}
 
@@ -758,6 +771,70 @@ const O={
     }
   });
 })();
+
+
+// Bottom Home Bar click & #edge swipe-up to go home / unlock / close overlays
+(function(){
+  const bar = $('.bar');
+  const edge = $('#edge');
+  function goHomeAction(){
+    if($('#lineage-os') && $('#lineage-os').classList.contains('on')){ O.rebootAgenOS(); return; }
+    if(!$('#lock').classList.contains('gone')){ O.unlock(); return; }
+    if($('#cc').classList.contains('on')){ O.cc(0); return; }
+    if($('#nc').classList.contains('on')){ O.nc(0); return; }
+    if($('#drawer').classList.contains('on')){ O.drawer(0); return; }
+    if($('#lked').classList.contains('on')){ $('#lked').classList.remove('on'); return; }
+    O.home();
+  }
+  if(bar){
+    bar.addEventListener('click', e=>{ e.stopPropagation(); goHomeAction(); });
+  }
+  if(edge){
+    let esy=0, ecy=0, edrag=false;
+    edge.addEventListener('pointerdown', e=>{
+      edrag=true; esy=e.clientY; ecy=e.clientY;
+    });
+    window.addEventListener('pointermove', e=>{
+      if(!edrag) return;
+      ecy=e.clientY;
+    });
+    function edgeEnd(){
+      if(!edrag) return;
+      edrag=false;
+      const dy=ecy-esy;
+      if(dy<-35){ goHomeAction(); }
+      else if(Math.abs(dy)<10){ goHomeAction(); }
+    }
+    window.addEventListener('pointerup', edgeEnd);
+    window.addEventListener('pointercancel', edgeEnd);
+  }
+})();
+
+// Aria AI handler
+O.ariaSend = function(){
+  const inp = $('#aria-in');
+  if(!inp) return;
+  const txt = inp.value.trim();
+  if(!txt) return;
+  inp.value = '';
+  O.ariaQuick(txt);
+};
+O.ariaQuick = function(txt){
+  const box = $('#aria-chat');
+  if(!box) return;
+  box.innerHTML += `<div class="bub me">${txt}</div>`;
+  const low = txt.toLowerCase();
+  let rep = 'Verstanden! Ich bin als On-Device Assistenz in AgenOS 8.5 aktiv.';
+  if(low.includes('akku') || low.includes('batterie')) rep = `Dein Akku steht aktuell bei ${bat.l}%${bat.c?' (lädt)':''}.`;
+  else if(low.includes('dunkel')) { O.set('dark'); rep = `Dunkelmodus wurde ${S.dark?'aktiviert':'deaktiviert'}.`; }
+  else if(low.includes('temproot') || low.includes('root')) rep = `TempRoot Status: ${S.tempRoot?'AKTIV (uid=0 simuliert)':'Inaktiv – starte TPRoot aus dem Store.'}`;
+  else if(low.includes('wlan') || low.includes('wifi')) { O.set('wifi'); rep = `WLAN wurde ${S.wifi?'eingeschaltet':'ausgeschaltet'}.`; }
+  else if(low.includes('uhr') || low.includes('zeit')) rep = `Es ist gerade ${fmt(new Date())} Uhr.`;
+  setTimeout(()=>{
+    box.innerHTML += `<div class="bub th">${rep}</div>`;
+    box.scrollTop = box.scrollHeight;
+  }, 260);
+};
 
 window.O=O;
 
