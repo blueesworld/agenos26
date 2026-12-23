@@ -287,6 +287,56 @@ body:not(.dk) #cc .cb{background:rgba(20,26,40,.09)}body:not(.dk) #cc .cb.on{bac
 .dbox{width:78%;max-width:320px;padding:26px 22px 20px;border-radius:34px;text-align:center;transform:scale(.8) translateY(20px);transition:transform .55s var(--bn);color:var(--tx);background:radial-gradient(120% 80% at 10% -10%,rgba(255,255,255,.9),transparent 55%),linear-gradient(145deg,rgba(255,255,255,.82),rgba(240,243,250,.62));backdrop-filter:blur(30px) saturate(200%);-webkit-backdrop-filter:blur(30px) saturate(200%);border:1px solid rgba(255,255,255,.8);box-shadow:inset 2px 2px 1px -1px #fff,0 30px 60px -20px rgba(0,0,0,.5)}
 #dlg.on .dbox{transform:none}body.dk .dbox{background:radial-gradient(120% 80% at 10% -10%,rgba(255,255,255,.25),transparent 55%),linear-gradient(145deg,rgba(70,72,86,.78),rgba(30,31,40,.7));border-color:rgba(255,255,255,.2)}
 .dic{width:54px;height:54px;margin:0 auto 12px;border-radius:18px;display:grid;place-items:center;color:#fff;background:linear-gradient(140deg,#8b5cf6,#2f7cf6)}.dbox h3{font-size:1.2rem;margin-bottom:6px}.dbox p{color:var(--tx2);font-size:.92rem;line-height:1.45;margin-bottom:18px}
+/* ===== TPROOT & TRIPLEOS ===== */
+.tproot-panel{background:var(--card);border-radius:24px;padding:22px;text-align:center}
+.tproot-panel .status-icon{width:80px;height:80px;margin:0 auto 14px;border-radius:50%;display:grid;place-items:center;font-size:2.2rem;background:rgba(255,159,10,.15);color:#ff9f0a}
+.tproot-panel .status-icon.rooted{background:rgba(48,209,88,.15);color:#30d158}
+.tproot-panel .status-icon.working{background:rgba(10,132,255,.15);color:#0a84ff;animation:pulse 1.2s infinite}
+@keyframes pulse{50%{opacity:.5}}
+.term{background:#0c0c0e;border-radius:18px;padding:16px;font-family:"SF Mono","Roboto Mono",monospace;font-size:.74rem;color:#eee;text-align:left;min-height:140px;max-height:180px;overflow:auto;line-height:1.6;margin:14px 0}
+.term .ln{display:block;white-space:pre-wrap;word-break:break-all}
+.term .ok{color:#30d158}.term .warn{color:#ff9f0a}.term .info{color:#64aaff}.term .err{color:#ff453a}
+.term .dim{color:rgba(255,255,255,.45)}
+.tproot-btn{width:100%;border:0;border-radius:20px;padding:15px;font-size:.95rem;font-weight:700;cursor:pointer;transition:transform .25s var(--bn)}
+.tproot-btn:active{transform:scale(.97)}
+.tproot-btn.start{background:linear-gradient(140deg,#ff9f0a,#ff6b2b);color:#fff}
+.tproot-btn.stop{background:rgba(255,69,58,.15);color:#ff453a}
+.tproot-btn:disabled{opacity:.5}
+.os-card{border-radius:24px;padding:18px;color:#fff;margin-bottom:14px;position:relative;overflow:hidden;cursor:pointer;transition:transform .25s var(--bn)}
+.os-card:active{transform:scale(.98)}
+.os-card .os-badge{position:absolute;top:12px;right:14px;font-size:.6rem;font-weight:800;letter-spacing:.06em;padding:4px 10px;border-radius:10px;background:rgba(255,255,255,.2);text-transform:uppercase}
+.os-card .os-badge.exp{background:#ff9f0a;color:#000}
+.os-card h3{font-size:1.2rem;margin-bottom:4px}
+.os-card p{font-size:.78rem;opacity:.85;line-height:1.45}
+.os-card .os-actions{margin-top:14px;display:flex;gap:8px;flex-wrap:wrap}
+.os-card .os-actions button{border:0;border-radius:14px;padding:9px 16px;font-size:.78rem;font-weight:700;cursor:pointer;transition:transform .2s var(--bn)}
+.os-card .os-actions button:active{transform:scale(.92)}
+.os-card .os-actions .setup{background:rgba(255,255,255,.9);color:#111}
+.os-card .os-actions .boot{background:#fff;color:#0a84ff}
+.os-card .os-actions .boot[disabled]{opacity:.4;pointer-events:none}
+/* Google UI overlay for LineageOS */
+#google-ui{position:absolute;inset:0;z-index:600;background:#fff;display:none;flex-direction:column;color:#202124;font-family:"Google Sans","Roboto",-apple-system,sans-serif}
+#google-ui.on{display:flex}
+.g-setup{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px;text-align:center;gap:24px}
+.g-setup svg{width:64px;height:64px}
+.g-setup h2{font-size:1.8rem;font-weight:400;color:#202124}
+.g-setup p{font-size:.92rem;color:#5f6368;line-height:1.6;max-width:300px}
+.g-btn{background:#1a73e8;color:#fff;border:0;border-radius:24px;padding:14px 32px;font-size:.95rem;font-weight:500;cursor:pointer;transition:transform .25s var(--bn);font-family:inherit}
+.g-btn:active{transform:scale(.96)}
+.g-btn.outline{background:none;color:#1a73e8;border:1px solid #dadce0}
+.g-home{flex:1;display:flex;flex-direction:column;padding:14px 18px;background:#fff}
+.g-search{margin:12px 0 20px;display:flex;align-items:center;gap:10px;background:#f1f3f4;border-radius:28px;padding:13px 18px;color:#5f6368;font-size:.9rem}
+.g-icons{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;margin-bottom:24px}
+.g-icon{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.68rem;color:#5f6368}
+.g-icon div{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;font-size:1.3rem;color:#fff}
+.g-card{background:#fff;border:1px solid #e0e0e0;border-radius:16px;padding:16px;margin-bottom:12px}
+.g-card h4{font-size:.9rem;color:#202124;margin-bottom:4px}
+.g-card p{font-size:.8rem;color:#5f6368}
+.g-nav{display:flex;justify-content:space-around;padding:12px 0 18px;border-top:1px solid #e0e0e0;background:#fff}
+.g-nav div{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.65rem;color:#5f6368;cursor:pointer}
+.g-nav div.on{color:#1a73e8}
+.g-nav svg{width:24px;height:24px}
+#google-ui .g-status{height:28px;display:flex;justify-content:space-between;align-items:center;padding:0 16px;font-size:.7rem;color:#202124;font-weight:500}
 </style>
 </head>
 <body>
@@ -303,6 +353,10 @@ body:not(.dk) #cc .cb{background:rgba(20,26,40,.09)}body:not(.dk) #cc .cb.on{bac
 <div id="setup" class="layer"><div class="si"><div class="sb2" id="sbody"></div><div class="sdots" id="sdots"></div><button class="btn" id="snext" onclick="O.sNext()">Starten</button></div></div>
 <div id="boot"><div class="bi"><h1><b>Agen</b>OS <em>8.5</em></h1><div class="bb"><i id="bf"></i></div></div></div>
 <div id="edge"></div><div id="dim"></div>
+<div id="google-ui">
+<div class="g-status"><span id="g-time">9:41</span><span>▲ 📶 🔋</span></div>
+<div id="g-body" style="flex:1;display:flex;flex-direction:column"></div>
+</div>
 </div>
 <script>
 (function(){"use strict";
@@ -318,7 +372,7 @@ const WPS=['linear-gradient(165deg,#a8c0ff,#c7a6f5 50%,#ffc3d8)','linear-gradien
 const ACC=['#1ec27a','#2f7cf6','#ff9f0a','#ff375f','#8b5cf6','#00c7be'];
 const LKC=['#ffffff','#111111','#ffd9a0','#bfe3ff','#ffc4dc','#c9f7d8'];
 const BASE=[['settings','Einstellungen','⚙️','linear-gradient(140deg,#8e9aaf,#5c6577)'],['store','Store','🛍️','linear-gradient(140deg,#7c6cff,#4a3fd6)']];
-const INST=[['calc','Rechner','🧮','linear-gradient(140deg,#ffb347,#ff8c00)'],['notes','Notizen','📝','linear-gradient(140deg,#ffe066,#f5b800)'],['clock','Uhr','⏰','linear-gradient(140deg,#3a3a44,#17171c)'],['weather','Wetter','⛅','linear-gradient(140deg,#5ac8fa,#0a84ff)'],['files','Dateien','📁','linear-gradient(140deg,#5ac8fa,#2f9bd6)'],['music','Musik','🎵','linear-gradient(140deg,#ff6b8b,#ff2d55)']];
+const INST=[['calc','Rechner','🧮','linear-gradient(140deg,#ffb347,#ff8c00)'],['notes','Notizen','📝','linear-gradient(140deg,#ffe066,#f5b800)'],['clock','Uhr','⏰','linear-gradient(140deg,#3a3a44,#17171c)'],['weather','Wetter','⛅','linear-gradient(140deg,#5ac8fa,#0a84ff)'],['files','Dateien','📁','linear-gradient(140deg,#5ac8fa,#2f9bd6)'],['music','Musik','🎵','linear-gradient(140deg,#ff6b8b,#ff2d55)'],['tproot','TPRoot','🔓','linear-gradient(140deg,#ff9f0a,#ff6b2b)'],['tripleos','TripleOS','📀','linear-gradient(140deg,#4cd964,#0a84ff)']];
 const DOCK=[['phone','Telefon','📞','linear-gradient(140deg,#4cd964,#1fa83c)'],['msg','Nachrichten','💬','linear-gradient(140deg,#5be37d,#25b84a)'],['web','Browser','🌐','linear-gradient(140deg,#4da3ff,#1a6fe0)'],['cam','Kamera','📷','linear-gradient(140deg,#5a5a64,#2b2b32)']];
 const FOT=['photos','Fotos','🖼️','linear-gradient(140deg,#ff9a8b,#ff6a88 50%,#8a6bff)'];
 const STO=[['snake','Snake','🐍','linear-gradient(140deg,#4cd964,#0a7d3a)','Spiele','4,7','2 MB','Der Klassiker mit Wisch-Steuerung. Sammle Äpfel, werde länger und schlage deinen Bestwert. Das Tempo steigt mit jedem Punkt.'],['paint','Zeichnen','🎨','linear-gradient(140deg,#ff9f0a,#ff375f)','Kreativ','4,8','3 MB','Zeichne mit dem Finger, wähle Farben und Pinselgröße, mache Striche rückgängig und speichere dein Werk direkt in Fotos.'],['todo','Aufgaben','✅','linear-gradient(140deg,#5ac8fa,#2f7cf6)','Tools','4,6','1 MB','Einfache Aufgabenliste mit Fortschrittsbalken. Alles wird auf dem Gerät gespeichert.'],['stopw','Stoppuhr','⏱️','linear-gradient(140deg,#ffd60a,#ff9f0a)','Tools','4,5','1 MB','Präzise Stoppuhr mit Rundenzeiten, die auch im Hintergrund weiterläuft.']];
@@ -337,7 +391,7 @@ dnd:'<svg width="12" height="12" viewBox="0 0 13 13"><path d="M9.8 8.4A4.4 4.4 0
 air:'✈️',loc:'<svg width="10" height="12" viewBox="0 0 10 12" fill="currentColor"><path d="M5 0C2.8 0 1 1.7 1 3.9 1 6.8 5 12 5 12s4-5.200 4-8.100C9 1.700 7.200 0 5 0Zm0 5.300A1.400 1.400 0 1 1 5 2.500a1.400 1.400 0 0 1 0 2.800Z"/></svg>'};
 function status(){const l=bat.l,col=l<=15?'#ff453a':l<=30?'#ffd60a':'currentColor';
 $('#sbr').innerHTML=(S.dnd?I.dnd:'')+(S.loc?I.loc:'')+(S.bt?I.bt:'')+(S.air?'<span style="font-size:.75rem">✈️</span>':((S.data?`<span style="font-size:.58rem;font-weight:800">${S.net.toUpperCase()}</span>`:'')+I.sig))+(S.wifi?I.wifi:'')+
-`<svg width="26" height="13" viewBox="0 0 27 13" fill="none"><rect x=".7" y="1.2" width="22" height="10.6" rx="3.2" stroke="${col}" stroke-width="1.3" opacity=".55"/><rect x="2.2" y="2.8" width="${Math.max(1.5,18*l/100)}" height="7.4" rx="1.6" fill="${col}"/><rect x="24" y="4.4" width="2" height="4.200" rx="1" fill="${col}" opacity=".55"/></svg><span style="font-size:.7rem">${bat.c?'⚡':''}${l}%</span>`}
+`<svg width="26" height="13" viewBox="0 0 27 13" fill="none"><rect x=".7" y="1.2" width="22" height="10.6" rx="3.2" stroke="${col}" stroke-width="1.3" opacity=".55"/><rect x="2.2" y="2.8" width="${Math.max(1.5,18*l/100)}" height="7.4" rx="1.6" fill="${col}"/><rect x="24" y="4.4" width="2" height="4.200" rx="1" fill="${col}" opacity=".55"/></svg><span style="font-size:.7rem">${bat.c?'⚡':''}${l}%</span>`)}
 /* THEME */
 function theme(){const r=document.documentElement.style;r.setProperty('--acc',S.acc);r.setProperty('--fs',S.fs/100);
 document.querySelectorAll('.wp').forEach(e=>e.style.background=WPS[S.wp]||WPS[0]);
@@ -347,17 +401,19 @@ function clock(){const d=new Date(),L=S.lk;let h=d.getHours();if(!S.h24)h=h%12||
 const st=`color:${L.col};font-weight:${L.wt}`,date=d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
 const t=L.st==1?`<div class="ck ck1" style="${st}"><b>${h}</b><b>${m}</b></div>`:L.st==2?`<div class="ck ck2" style="${st}">${h}:${m}</div>`:L.st==3?`<div class="ck ck3" style="${st}">${h}<span style="color:var(--acc)">:</span>${m}</div>`:`<div class="ck ck0" style="${st}">${h}:${m}</div>`;
 const k=$('#lkc');k.classList.toggle('al',L.st==2);k.innerHTML=(L.date?`<div class="cd" style="color:${L.col}">${date}</div>`:'')+t;
-$('#lkt').classList.toggle('on',!!S.torch);$('#st').textContent=fmt(d)}
+$('#lkt').classList.toggle('on',!!S.torch);$('#st').textContent=fmt(d);
+const gt=$('#g-time');if(gt)gt.textContent=fmt(d)}
 function tick(){clock();status()}
 /* HOME */
 const ic=a=>`<div class="ap" onclick="O.app('${a[0]}')"><div class="ic" style="background:${a[3]}">${a[2]}</div><span>${a[1]}</span></div>`;
-function home(){const d=new Date();$('#wd').innerHTML=`<div><small>Wildeshausen</small><b>${W?W.cur.t:'–'}°</b><small>${W?wxTxt(W.cur.c):'Lädt …'}</small></div><div style="text-align:right"><b style="font-size:2rem">${d.getDate()}</b><small>${d.toLocaleDateString('de-DE',{weekday:'long'})}</small></div>`;
+function home(){const d=new Date();$('#wd').innerHTML=`<div><small>Wildeshausen</small><b>21°</b><small>Sonnig</small></div><div style="text-align:right"><b style="font-size:2rem">${d.getDate()}</b><small>${d.toLocaleDateString('de-DE',{weekday:'long'})}</small></div>`;
 const L=[...BASE,FOT,...INST.filter(a=>S.inst.includes(a[0])),...STO.filter(a=>S.apps.includes(a[0]))];
 $('#grid').innerHTML=L.slice(0,8).map(ic).join('');$('#grid2').innerHTML=L.slice(8).map(ic).join('');
-$('#wd2').innerHTML=`<div><small>Akku</small><b>${bat.l}%</b><small>${bat.c?'Lädt':'Im Betrieb'}</small></div><div style="text-align:right"><small>Galerie</small><b>${PHOTOS.length||'–'}</b><small>Medien</small></div>`;hpos();
+$('#wd2').innerHTML=`<div><small>Akku</small><b>${bat.l}%</b><small>${bat.c?'Lädt':'Im Betrieb'}</small></div><div style="text-align:right"><small>Galerie</small><b>${PHOTOS.length||'–'}</b><small>Medien</small></div>`;
 $('#dock').innerHTML=DOCK.map(a=>`<div class="ap" onclick="O.app('${a[0]}')"><div class="ic" style="background:${a[3]}">${a[2]}</div></div>`).join('')}
 /* CONTROL CENTER */
-const IC={"wifi": "<path d=\"M2 8.8a15 15 0 0 1 20 0M5 12.4a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0\"/><circle cx=\"12\" cy=\"19.4\" r=\"1\" fill=\"currentColor\"/>", "bt": "<path d=\"M7 7l10 10-5 4.5v-19L17 7 7 17\"/>", "data": "<path d=\"M8 20V6m0 0L4.5 9.5M8 6l3.5 3.5M16 4v14m0 0l-3.5-3.5M16 18l3.5-3.5\"/>", "air": "<path d=\"M10.5 3.5a1.5 1.5 0 0 1 3 0V9l8 4.5v2L13.5 13v4.5l2 1.5v1.5L12 19.5l-3.5 1V19l2-1.5V13l-8 2.5v-2L10.5 9z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8\"/>", "vol": "<path d=\"M4 9.5v5h3.5L13 19V5L7.5 9.5zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12\"/>", "bell": "<path d=\"M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0\"/>", "vib": "<rect x=\"8\" y=\"4\" width=\"8\" height=\"16\" rx=\"2\"/><path d=\"M4 8v8M20 8v8M1.5 10.5v3M22.5 10.5v3\"/>", "mute": "<path d=\"M6 16v-5a6 6 0 0 1 9-5.2M18 11.5V16l1.5 2H8M3 3l18 18M10 20.5a2 2 0 0 0 4 0\"/>", "moon": "<path d=\"M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z\"/>", "torch": "<path d=\"M8 3h8l-1 5H9zM9 8h6v3l-1 2v8h-4v-8l-1-2z\"/>", "loc": "<path d=\"M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z\"/><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"/>", "rot": "<path d=\"M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5L20 15M20 20v-5h-5\"/>", "bat": "<rect x=\"3\" y=\"7\" width=\"16\" height=\"10\" rx=\"2.5\"/><path d=\"M21.5 10.5v3M7 12h5\"/>", "hot": "<path d=\"M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M5.5 18.5a9 9 0 0 1 0-13M18.5 5.5a9 9 0 0 1 0 13\"/><circle cx=\"12\" cy=\"12\" r=\"1.2\" fill=\"currentColor\"/>", "shot": "<circle cx=\"6\" cy=\"6.5\" r=\"2.5\"/><circle cx=\"6\" cy=\"17.5\" r=\"2.5\"/><path d=\"M8 8l12 9M8 16L20 7\"/>", "share": "<path d=\"M12 15V3m0 0L8 7m4-4l4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7\"/>", "wallet": "<rect x=\"3\" y=\"6\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"M3 10h18M16.5 15h1\"/>", "dev": "<rect x=\"7\" y=\"2.5\" width=\"10\" height=\"19\" rx=\"2.5\"/><path d=\"M11 18.5h2\"/>", "dark": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 3.5v17a8.5 8.5 0 0 0 0-17z\" fill=\"currentColor\"/>", "prev": "<path d=\"M18 5v14L9 12zM6 5v14\"/>", "play": "<path d=\"M7 4.5v15l12-7.5z\" fill=\"currentColor\"/>", "pause": "<path d=\"M8 5v14M16 5v14\" stroke-width=\"3\"/>", "next": "<path d=\"M6 5v14l9-7zM18 5v14\"/>", "sliders": "<path d=\"M4 7h10M18 7h2M4 17h2M10 17h10\"/><circle cx=\"16\" cy=\"7\" r=\"2\"/><circle cx=\"8\" cy=\"17\" r=\"2\"/>", "trash": "<path d=\"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13\"/>", "note": "<path d=\"M9 18V5l11-2v13\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\"/><circle cx=\"17.5\" cy=\"16\" r=\"2.5\"/>", "pen": "<path d=\"M4 20l4-1 11-11-3-3L5 16zM14 6l3 3\"/>", "doc": "<path d=\"M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6\"/>", "chat": "<path d=\"M4 5h16v11H9l-5 4z\"/>", "img": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\"/><circle cx=\"9\" cy=\"10\" r=\"1.8\"/><path d=\"M4 18l5-5 4 4 3-3 4 4\"/>", "mic": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/>", "spark": "<path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z\"/>", "cam": "<path d=\"M4 8h3l2-3h6l2 3h3v12H4z\"/><circle cx=\"12\" cy=\"13.5\" r=\"3.5\"/>"};const ico=(n,z=22)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
+const IC={"wifi": "<path d=\"M2 8.8a15 15 0 0 1 20 0M5 12.4a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0\"/><circle cx=\"12\" cy=\"19.4\" r=\"1\" fill=\"currentColor\"/>", "bt": "<path d=\"M7 7l10 10-5 4.5v-19L17 7 7 17\"/>", "data": "<path d=\"M8 20V6m0 0L4.5 9.5M8 6l3.5 3.5M16 4v14m0 0l-3.5-3.5M16 18l3.5-3.5\"/>", "air": "<path d=\"M10.5 3.5a1.5 1.5 0 0 1 3 0V9l8 4.5v2L13.5 13v4.5l2 1.5v1.5L12 19.5l-3.5 1V19l2-1.5V13l-8 2.5v-2L10.5 9z\"/>", "sun": "<circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8\"/>", "vol": "<path d=\"M4 9.5v5h3.5L13 19V5L7.5 9.5zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12\"/>", "bell": "<path d=\"M6 16v-5a6 6 0 0 1 12 0v5l1.5 2h-15zM10 20.5a2 2 0 0 0 4 0\"/>", "vib": "<rect x=\"8\" y=\"4\" width=\"8\" height=\"16\" rx=\"2\"/><path d=\"M4 8v8M20 8v8M1.5 10.5v3M22.5 10.5v3\"/>", "mute": "<path d=\"M6 16v-5a6 6 0 0 1 9-5.2M18 11.5V16l1.5 2H8M3 3l18 18M10 20.5a2 2 0 0 0 4 0\"/>", "moon": "<path d=\"M20 14.5A8.5 8.5 0 0 1 9.5 4 8.5 8.5 0 1 0 20 14.5z\"/>", "torch": "<path d=\"M8 3h8l-1 5H9zM9 8h6v3l-1 2v8h-4v-8l-1-2z\"/>", "loc": "<path d=\"M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z\"/><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"/>", "rot": "<path d=\"M20 11a8 8 0 0 0-14-4.5L4 9M4 4v5h5M4 13a8 8 0 0 0 14 4.5L20 15M20 20v-5h-5\"/>", "bat": "<rect x=\"3\" y=\"7\" width=\"16\" height=\"10\" rx=\"2.5\"/><path d=\"M21.5 10.5v3M7 12h5\"/>", "hot": "<path d=\"M8.5 15.5a5 5 0 0 1 0-7M15.5 8.5a5 5 0 0 1 0 7M5.5 18.5a9 9 0 0 1 0-13M18.5 5.5a9 9 0 0 1 0 13\"/><circle cx=\"12\" cy=\"12\" r=\"1.2\" fill=\"currentColor\"/>", "shot": "<circle cx=\"6\" cy=\"6.5\" r=\"2.5\"/><circle cx=\"6\" cy=\"17.5\" r=\"2.5\"/><path d=\"M8 8l12 9M8 16L20 7\"/>", "share": "<path d=\"M12 15V3m0 0L8 7m4-4l4 4M5 12v7a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-7\"/>", "wallet": "<rect x=\"3\" y=\"6\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"M3 10h18M16.5 15h1\"/>", "dev": "<rect x=\"7\" y=\"2.5\" width=\"10\" height=\"19\" rx=\"2.5\"/><path d=\"M11 18.5h2\"/>", "dark": "<circle cx=\"12\" cy=\"12\" r=\"8.5\"/><path d=\"M12 3.5v17a8.5 8.5 0 0 0 0-17z\" fill=\"currentColor\"/>", "prev": "<path d=\"M18 5v14L9 12zM6 5v14\"/>", "play": "<path d=\"M7 4.5v15l12-7.5z\" fill=\"currentColor\"/>", "pause": "<path d=\"M8 5v14M16 5v14\" stroke-width=\"3\"/>", "next": "<path d=\"M6 5v14l9-7zM18 5v14\"/>", "sliders": "<path d=\"M4 7h10M18 7h2M4 17h2M10 17h10\"/><circle cx=\"16\" cy=\"7\" r=\"2\"/><circle cx=\"8\" cy=\"17\" r=\"2\"/>", "trash": "<path d=\"M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13\"/>", "note": "<path d=\"M9 18V5l11-2v13\"/><circle cx=\"6.5\" cy=\"18\" r=\"2.5\"/><circle cx=\"17.5\" cy=\"16\" r=\"2.5\"/>", "pen": "<path d=\"M4 20l4-1 11-11-3-3L5 16zM14 6l3 3\"/>", "doc": "<path d=\"M6 3h8l4 4v14H6zM14 3v4h4M9 12h6M9 16h6\"/>", "chat": "<path d=\"M4 5h16v11H9l-5 4z\"/>", "img": "<rect x=\"3\" y=\"4\" width=\"18\" height=\"16\" rx=\"3\"/><circle cx=\"9\" cy=\"10\" r=\"1.8\"/><path d=\"M4 18l5-5 4 4 3-3 4 4\"/>", "mic": "<rect x=\"9\" y=\"3\" width=\"6\" height=\"12\" rx=\"3\"/><path d=\"M5 11a7 7 0 0 0 14 0M12 18v3\"/>", "spark": "<path d=\"M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8zM19 16l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7z\"/>", "cam": "<path d=\"M4 8h3l2-3h6l2 3h3v12H4z\"/><circle cx=\"12\" cy=\"13.5\" r=\"3.5\"/>"};
+const ico=(n,z=22)=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${IC[n]}</svg>`;
 const QM={dark:[ico('dark'),'Dunkel','dark'],dnd:[ico('moon'),'Nicht stören','dnd'],torch:[ico('torch'),'Lampe','torch'],loc:[ico('loc'),'Standort','loc'],rot:[ico('rot'),'Rotation','rot'],saver:[ico('bat'),'Sparmodus','saver'],hot:[ico('hot'),'Hotspot','hot'],shot:[ico('shot'),'Screenshot',null],share:[ico('share'),'Quick Share',null],wallet:[ico('wallet'),'Wallet',null],dev:[ico('dev'),'Geräte',null]};
 const mus={on:0,i:0,l:['Ambient Horizon','Violet Signal','Night Mode','Deep Space']};
 function cc(){const d=new Date();
@@ -371,7 +427,21 @@ $('#cc').innerHTML=`<div class="cw"><div class="ch"><b>${d.toLocaleDateString('d
 $('#cc').querySelectorAll('.sl').forEach(v=>{const set=e=>{const r=v.getBoundingClientRect();let p=Math.round(100*(e.clientX-r.left)/r.width);p=Math.max(5,Math.min(100,p));S[v.dataset.k]=p;v.firstChild.style.width=p+'%';if(v.dataset.k==='bright')theme()};
 v.onpointerdown=e=>{try{v.setPointerCapture(e.pointerId)}catch(_){}set(e);v.onpointermove=set};v.onpointerup=()=>{v.onpointermove=null;save()}})}
 function nc(){$('#nc').innerHTML=`<div class="cw"><div class="ch"><b>Mitteilungen</b><div class="ct gl" onclick="O.clr()">${ico('trash',18)}</div></div>`+(S.notif.map(n=>`<div class="nt gl"><div class="ci">${n[0]}</div><div><b>${n[1]}</b><div style="opacity:.8;font-size:.85rem">${n[2]}</div></div></div>`).join('')||'<p style="opacity:.6;text-align:center;margin-top:60px">Keine Mitteilungen</p>')+'</div>'}
-/* SETTINGS */
+/* ===== SETTINGS with real SVG icons ===== */
+const SVG={
+gear:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>',
+wifi:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 8.8a15 15 0 0 1 20 0M5 12.4a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.4" r="1" fill="currentColor"/></svg>',
+sun:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>',
+palette:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2a10 10 0 0 0 0 20c1.5 0 2.5-1 2.5-2.5S13.5 17 12 17c-.8 0-1.5-.7-1.5-1.5S11.2 14 12 14h1a10 10 0 0 0 10-10 10 10 0 0 0-11-2z"/><circle cx="7.5" cy="10.5" r="1.2" fill="currentColor"/><circle cx="10.5" cy="7" r="1.2" fill="currentColor"/><circle cx="15" cy="7.5" r="1.2" fill="currentColor"/><circle cx="17.5" cy="11.5" r="1.2" fill="currentColor"/></svg>',
+lock:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/><circle cx="12" cy="16" r="1.5" fill="currentColor"/></svg>',
+cc:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>',
+sound:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 9.5v5h3.5L13 19V5L7.5 9.5zM16.5 8.5a5 5 0 0 1 0 7M19 6a8.5 8.5 0 0 1 0 12"/></svg>',
+battery:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="7" width="16" height="10" rx="2.5"/><path d="M21.5 10.5v3M7 12h5"/></svg>',
+shield:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>',
+info:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8v.01"/></svg>',
+update:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3v12m0 0L8 11m4 4l4-4M5 19h14"/></svg>',
+spark:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3l1.8 5.2L19 10l-5.2 1.8L12 17l-1.8-5.2L5 10l5.2-1.8z"/></svg>',
+};
 const tg=k=>`<div class="tg ${S[k]?'on':''}"></div>`;
 const tog=(k,i,l,s)=>`<div class="row" onclick="O.set('${k}')"><div class="ci">${i}</div><div class="g">${l}${s?`<div class="s">${s}</div>`:''}</div>${tg(k)}</div>`;
 const nav=(p,i,l,s,c)=>`<div class="row" onclick="O.go('${p}')"><div class="ci" style="background:${c}">${i}</div><div class="g">${l}${s?`<div class="s">${s}</div>`:''}</div><span style="opacity:.35">›</span></div>`;
@@ -390,13 +460,13 @@ return`<div class="uh"><div class="ug"></div><div class="ulogo"><svg class="ur $
 const PG={
 home:()=>['Einstellungen',`<div class="srch">🔍 Einstellungen durchsuchen</div>
 <div class="grp"><div class="row" onclick="O.go('about')"><div class="ci" style="width:54px;height:54px;border-radius:50%;font-size:1.4rem">A</div><div class="g"><b style="font-size:1.1rem">${S.name}</b><div class="s">AgenOS ${VER} · Agen ID</div></div><span style="opacity:.35">›</span></div>
-${nav('update','⬆️','Softwareupdate','AgenOS '+VER+' · aktuell','#1ec27a')}</div><div class="grp"><div class="row" onclick="O.go('aria')"><div class="ci" style="background:linear-gradient(140deg,#8b5cf6,#2f7cf6)">${ico('spark',18)}</div><div class="g">Aria AI<div class="s">Intelligente Assistenz</div></div><span style="opacity:.35">›</span></div></div>
-<div class="grp">${nav('conn','📡','Verbindungen','WLAN, Bluetooth, Mobilfunk','#2f7cf6')}${nav('display','☀️','Display & Helligkeit','Dunkelmodus, Schrift','#6e5ce6')}${nav('style','🎨','Hintergrund & Stil','Hintergründe, Akzentfarbe','#bf5af2')}
-<div class="row" onclick="O.lockEdit()"><div class="ci" style="background:#ff7a45">🔒</div><div class="g">Sperrbildschirm<div class="s">Uhr, Farbe, Hintergrund</div></div><span style="opacity:.35">›</span></div>${nav('cc','🎛️','Kontrollzentrum','Kacheln & Reihenfolge','#00a6a6')}</div>
-<div class="grp">${nav('sound','🔊','Töne & Haptik','','#ff375f')}${nav('battery','🔋','Batterie',bat.l+'%','#34c759')}${nav('privacy','🔐','Datenschutz','','#2f7cf6')}${nav('about','ℹ️','Über das Gerät','AgenOS '+VER,'#8e8e93')}</div>`],
-conn:()=>['Verbindungen',`<div class="grp">${tog('wifi','📶','WLAN',S.wifi?'Agen_Home_5G':'')}${tog('bt','ᛒ','Bluetooth','')}${tog('data','📡','Mobile Daten','')}${tog('air','✈️','Flugmodus','')}${tog('hot','📡','Hotspot','')}${tog('loc','📍','Standort','')}</div>
+${nav('update',SVG.update,'Softwareupdate','AgenOS '+VER+' · aktuell','#1ec27a')}</div><div class="grp"><div class="row" onclick="O.go('aria')"><div class="ci" style="background:linear-gradient(140deg,#8b5cf6,#2f7cf6)">${SVG.spark}</div><div class="g">Aria AI<div class="s">Intelligente Assistenz</div></div><span style="opacity:.35">›</span></div></div>
+<div class="grp">${nav('conn',SVG.wifi,'Verbindungen','WLAN, Bluetooth, Mobilfunk','#2f7cf6')}${nav('display',SVG.sun,'Display & Helligkeit','Dunkelmodus, Schrift','#6e5ce6')}${nav('style',SVG.palette,'Hintergrund & Stil','Hintergründe, Akzentfarbe','#bf5af2')}
+<div class="row" onclick="O.lockEdit()"><div class="ci" style="background:#ff7a45">${SVG.lock}</div><div class="g">Sperrbildschirm<div class="s">Uhr, Farbe, Hintergrund</div></div><span style="opacity:.35">›</span></div>${nav('cc',SVG.cc,'Kontrollzentrum','Kacheln & Reihenfolge','#00a6a6')}</div>
+<div class="grp">${nav('sound',SVG.sound,'Töne & Haptik','','#ff375f')}${nav('battery',SVG.battery,'Batterie',bat.l+'%','#34c759')}${nav('privacy',SVG.shield,'Datenschutz','','#2f7cf6')}${nav('about',SVG.info,'Über das Gerät','AgenOS '+VER,'#8e8e93')}</div>`],
+conn:()=>['Verbindungen',`<div class="grp">${tog('wifi',SVG.wifi,'WLAN',S.wifi?'Agen_Home_5G':'')}${tog('bt','ᛒ','Bluetooth','')}${tog('data','📡','Mobile Daten','')}${tog('air','✈️','Flugmodus','')}${tog('hot','📡','Hotspot','')}${tog('loc','📍','Standort','')}</div>
 <div class="grp"><div class="row" onclick="O.net()"><div class="ci" style="background:#30d158">📶</div><div class="g">Netzmodus<div class="s">${S.net.toUpperCase()}</div></div></div></div>`],
-display:()=>['Display',`<div class="grp">${rng('Helligkeit','bright',10,100,'%')}${rng('Schriftgröße','fs',85,130,'%')}</div><div class="grp">${tog('dark','🌓','Dunkelmodus',S.autoTheme?'Folgt dem System':'')}${tog('autoTheme','🌗','Automatisch (System)','Hell oder Dunkel wie das Gerät')}${tog('perf','⚡','Performance-Boost','Leichtere Effekte für flüssigere Animationen')}${tog('h24','🕐','24-Stunden-Format','')}${tog('rot','🔄','Automatisch drehen','')}</div><div class="grp">${nav('sec','🔐','Sperrbildschirm & Sicherheit',S.pin?'PIN aktiv':'Keine Sperre','#ff7a45')}</div>`],
+display:()=>['Display',`<div class="grp">${rng('Helligkeit','bright',10,100,'%')}${rng('Schriftgröße','fs',85,130,'%')}</div><div class="grp">${tog('dark',SVG.dark,'Dunkelmodus',S.autoTheme?'Folgt dem System':'')}${tog('autoTheme','🌗','Automatisch (System)','Hell oder Dunkel wie das Gerät')}${tog('perf','⚡','Performance-Boost','Leichtere Effekte für flüssigere Animationen')}${tog('h24','🕐','24-Stunden-Format','')}${tog('rot','🔄','Automatisch drehen','')}</div><div class="grp">${nav('sec','🔐','Sperrbildschirm & Sicherheit',S.pin?'PIN aktiv':'Keine Sperre','#ff7a45')}</div>`],
 style:()=>['Hintergrund & Stil',`<div class="sec">Hintergrund</div><div class="grp"><div class="wps">${WPS.map((w,i)=>`<i class="${S.wp==i?'on':''}" style="background:${w}" onclick="O.wp(${i})"></i>`).join('')}</div></div>
 <div class="sec">Akzentfarbe</div><div class="grp"><div class="sw">${ACC.map(c=>`<i class="${S.acc==c?'on':''}" style="background:${c}" onclick="O.acc('${c}')"></i>`).join('')}</div></div>`],
 cc:()=>['Kontrollzentrum',`<div class="sec">Aktive Kacheln</div><div class="grp">${S.cq.filter(k=>QM[k]).map(k=>`<div class="row" style="cursor:default"><div class="ci">${QM[k][0]}</div><div class="g">${QM[k][1]}</div><button class="bk" style="width:30px;height:30px;font-size:.8rem" onclick="O.mv('${k}',-1)">↑</button><button class="bk" style="width:30px;height:30px;font-size:.8rem" onclick="O.mv('${k}',1)">↓</button><button class="bk" style="width:30px;height:30px;font-size:.8rem" onclick="O.cqd('${k}')">✕</button></div>`).join('')}</div>
@@ -433,7 +503,44 @@ phone:()=>`<div class="hd"><h1>Telefon</h1></div><div class="bd" style="display:
 <div class="grp">${[['Mira','Vor 10 Min'],['Agen Support','Gestern']].map(r=>`<div class="row" onclick="O.callN('${r[0]}')"><div class="ci" style="background:#30d158">📞</div><div class="g">${r[0]}<div class="s">${r[1]}</div></div></div>`).join('')}</div></div>`,
 msg:()=>`<div class="hd"><h1>Nachrichten</h1></div><div class="bd"><div class="grp">${[['Mira','Sind die Geräte raus?'],['Agen Support','Dein Code lautet 4821'],['Team','Meeting um 14 Uhr']].map(m=>`<div class="row" onclick="O.th('${m[0]}')"><div class="ci" style="width:44px;height:44px;border-radius:50%">${m[0][0]}</div><div class="g"><b>${m[0]}</b><div class="s">${m[1]}</div></div></div>`).join('')}</div></div>`,
 web:()=>`<div class="hd"><h1>Browser</h1></div><div class="tb br"><input id="bu" placeholder="URL oder Suchbegriff" onkeydown="if(event.key==='Enter')O.url()"><button onclick="O.url()">➔</button></div><div id="bc" style="flex:1;overflow:auto;padding:0 16px"><div class="grp">${[['Wikipedia','https://de.m.wikipedia.org'],['Tagesschau','https://www.tagesschau.de'],['Wetter','https://wttr.in']].map(t=>`<div class="row" onclick="O.url('${t[1]}')"><div class="ci" style="background:#2f7cf6">🌐</div><div class="g">${t[0]}<div class="s">${t[1]}</div></div></div>`).join('')}</div></div>`,
-store:()=>`<div class="hd"><h1>Store</h1></div><div class="bd"><div class="grp">${INST.map(a=>{const i=S.inst.includes(a[0]);return`<div class="row" style="cursor:default"><div class="ic" style="background:${a[3]};width:48px;height:48px;font-size:1.4rem">${a[2]}</div><div class="g"><b>${a[1]}</b></div><button class="btn ${i?'g2':''}" style="width:auto;padding:8px 16px;font-size:.8rem" onclick="O.inst('${a[0]}')">${i?'Installiert':'Laden'}</button></div>`}).join('')}</div></div>`};
+store:()=>`<div class="hd"><h1>Store</h1></div><div class="bd"><div class="grp">${INST.map(a=>{const i=S.inst.includes(a[0]);return`<div class="row" style="cursor:default"><div class="ic" style="background:${a[3]};width:48px;height:48px;font-size:1.4rem">${a[2]}</div><div class="g"><b>${a[1]}</b></div><button class="btn ${i?'g2':''}" style="width:auto;padding:8px 16px;font-size:.8rem" onclick="O.inst('${a[0]}')">${i?'Installiert':'Laden'}</button></div>`}).join('')}</div></div>`,
+tproot:()=>{
+const rooted=S.tempRooted;const working=S._tprootWorking;
+return`<div class="hd"><h1>TPRoot</h1></div><div class="bd">
+<div class="tproot-panel">
+<div class="status-icon ${rooted?'rooted':working?'working':''}">${rooted?'🔓':working?'⏳':'🔒'}</div>
+<h2 style="font-size:1.2rem;margin-bottom:6px">${rooted?'TempRooted':working?'Arbeite …':'Nicht gerootet'}</h2>
+<p style="color:var(--tx2);font-size:.8rem;line-height:1.5;margin-bottom:16px">${rooted?'Temporärer Root ist aktiv. Nach einem Neustart ist er wieder weg.':'Starte den temporären Root. Er läuft nach etwa 10–15 Sekunden ab.'}</p>
+<button class="tproot-btn ${rooted?'stop':'start'}" onclick="O.tproot(${rooted?0:1})" ${working?'disabled':''}>${rooted?'TempRoot beenden':'TempRoot starten'}</button>
+<div class="term" id="tproot-term">
+${S._tprootLog||'<span class="dim">$ Bereit. Tippe auf „TempRoot starten“.</span>'}
+</div>
+<div style="font-size:.7rem;color:var(--tx2);margin-top:8px">Simulation · Kein echter Root · DirtyFrag-inspiriert</div>
+</div>
+</div>`},
+tripleos:()=>{
+const osList=[
+{id:'lineage',name:'LineageOS 20',desc:'Android 13 · Clean AOSP · Experimentell',color:'linear-gradient(140deg,#167c80,#0a4f52)',exp:true},
+{id:'pixel',name:'Pixel Experience',desc:'Google-ähnliches Erlebnis',color:'linear-gradient(140deg,#4285f4,#34a853)',exp:false},
+{id:'cherish',name:'CherishOS',desc:'Anpassbar · Feature-reich',color:'linear-gradient(140deg,#ff6b2b,#c2185b)',exp:false},
+{id:'evolution',name:'Evolution X',desc:'Punk · Stil · Performance',color:'linear-gradient(140deg,#7b1fa2,#e91e63)',exp:false}
+];
+const cards=osList.map(o=>{
+const ready=o.exp?S.lineageSetup:S.tripleosSetup&&S.tripleosSetup[o.id];
+return`<div class="os-card" style="background:${o.color}" onclick="${o.exp?'O.lineageSetup()':'toast(\''+o.name+' kommt bald\')'}">
+<span class="os-badge ${o.exp?'exp':''}">${o.exp?'Experimentell':'Stabil'}</span>
+<h3>${o.name}</h3><p>${o.desc}</p>
+<div class="os-actions">
+${o.exp?`<button class="setup" onclick="event.stopPropagation();O.lineageSetup()">${ready?'Neu einrichten':'Setup'}</button>
+<button class="boot" ${!ready||!S.tempRooted?'disabled':''} onclick="event.stopPropagation();O.bootLineage()">Boot into LineageOS</button>`:''}
+</div>
+</div>`}).join('');
+return`<div class="hd"><h1>TripleOS</h1></div><div class="bd">
+<div class="ar"><div class="orb"></div><h2>Wähle dein OS</h2><p>Boote alternative Betriebssysteme mit temporärem Root. Nur LineageOS 20 ist experimentell und bootbar.</p></div>
+${!S.tempRooted?'<div class="grp" style="padding:16px;text-align:center;color:var(--tx2);font-size:.82rem">⚠️ TempRoot ist nicht aktiv. Starte zuerst TPRoot.</div>':''}
+${cards}
+</div>`}
+};
 /* SETUP */
 let si=0,agreed=0;
 const ST=[
@@ -472,7 +579,6 @@ clr(){S.notif=[];save();nc()},
 unlock(){if(S.pin)return O.auth();$('#lock').classList.add('gone')},
 lock(){O.cc(0);O.nc(0);O.home();$('#lock').classList.remove('gone')},
 la(a){if(a==='torch')O.set('torch');else{$('#lock').classList.add('gone');O.app('cam')}},
-/* lock editor */
 lockEdit(){O.lock();setTimeout(()=>O.lkEdit(),350)},
 lkEdit(){snap=JSON.stringify({wp:S.wp,lk:S.lk});tab=0;rEd();$('#lked').classList.add('on');$('#lh').style.opacity=0;if(navigator.vibrate)try{navigator.vibrate(12)}catch(e){}},
 lk(k,v,live){S.lk[k]=v;save();clock();if(!live)rEd()},
@@ -503,264 +609,131 @@ inst(id){const a=INST.find(x=>x[0]===id);if(S.inst.includes(id))return toast(a[1
 /* setup */
 startSetup(){si=0;$('#setup').classList.add('on');rSetup()},
 sNext(){if(si===2&&!agreed)return toast('Bitte stimme den Bedingungen zu');if(si<ST.length-1){si++;rSetup()}else{S.setupDone=1;save();$('#setup').classList.remove('on');toast('Willkommen bei AgenOS 8.5')}},
-sp(l){S.lang=l;save();rSetup()},agree(){agreed=agreed?0:1;rSetup()},sw(){S.wifi=1;save();status();rSetup()}
+sp(l){S.lang=l;save();rSetup()},agree(){agreed=agreed?0:1;rSetup()},sw(){S.wifi=1;save();status();rSetup()},
+/* ===== TPROOT ===== */
+tproot(start){
+if(start){
+if(S.tempRooted)return toast('Bereits gerootet');
+S._tprootWorking=true;S._tprootLog='';save();
+O.app('tproot');
+const term=$('#tproot-term');
+let lines=[],i=0;
+const cmds=[
+['$ ./tproot --start','info'],
+['[*] Initialisiere TPRoot Engine …','dim'],
+['[*] Lade DirtyFrag Exploit-Modul …','warn'],
+['[+] Kernel LPE Check: anfällig (6.6.30-agen)','ok'],
+['[+] OverlayFS-Mount wird vorbereitet …','info'],
+['[+] Inject su binary in /system/bin …','dim'],
+['[+] Temporäre Root-Shell wird gestartet …','info'],
+['[✓] SUCCESS! Device is TempRooted','ok'],
+['[*] Achtung: Root endet beim Neustart','warn']
+];
+const t=setInterval(()=>{
+if(i>=cmds.length){clearInterval(t);S._tprootWorking=false;S.tempRooted=1;save();O.app('tproot');toast('SUCCESS – TempRooted');return}
+const [txt,cls]=cmds[i++];lines.push(`<span class="ln ${cls}">${txt}</span>`);
+const el=$('#tproot-term');if(el){el.innerHTML=lines.join('');el.scrollTop=el.scrollHeight}
+},1400);
+}else{
+S.tempRooted=0;S._tprootLog='';S._tprootWorking=false;save();O.app('tproot');toast('TempRoot beendet');
+}
+},
+/* ===== LINEAGE OS ===== */
+lineageSetup(){
+if(!S.tempRooted)return toast('Zuerst TempRoot starten');
+O._gStep=0;O._gSetup();
+},
+_gSetup(){
+const steps=['Willkommen bei LineageOS','WLAN verbinden','Konto überspringen','Fertig'];
+const s=O._gStep;
+$('#google-ui').classList.add('on');
+$('#g-body').innerHTML=`<div class="g-setup">
+<div style="width:64px;height:64px;border-radius:50%;background:#167c80;display:grid;place-items:center;font-size:1.8rem;color:#fff">📀</div>
+<h2>${steps[s]}</h2>
+<p>${s===0?'LineageOS 20 basiert auf Android 13. Dies ist eine experimentelle Simulation innerhalb von AgenOS.':s===1?'Wähle ein WLAN-Netzwerk (simuliert).':s===2?'Du kannst dieses Konto später in den Einstellungen hinzufügen.':'LineageOS ist eingerichtet. Tippe auf „Boot into LineageOS“, um zu starten.'}</p>
+${s===1?'<div style="display:flex;flex-direction:column;gap:8px;width:100%;max-width:280px"><div class="g-card" style="cursor:pointer" onclick="O._gStep=2;O._gSetup()"><h4>Agen_Home_5G</h4><p>Gesichert · Verbunden</p></div></div>':''}
+<button class="g-btn" onclick="O._gNext()">${s===3?'Zurück zu TripleOS':'Weiter'}</button>
+</div>`;
+},
+_gNext(){
+const s=O._gStep;
+if(s<3){O._gStep++;O._gSetup()}
+else{S.lineageSetup=1;save();$('#google-ui').classList.remove('on');O.app('tripleos');toast('LineageOS Setup abgeschlossen')}
+},
+bootLineage(){
+if(!S.tempRooted)return toast('TempRoot erforderlich');
+if(!S.lineageSetup)return toast('Bitte zuerst LineageOS einrichten');
+$('#google-ui').classList.add('on');
+$('#g-body').innerHTML=`<div class="g-setup">
+<div style="width:72px;height:72px;border-radius:50%;background:#167c80;display:grid;place-items:center;font-size:2rem;color:#fff;animation:pulse 1.2s infinite">📀</div>
+<h2>LineageOS 20</h2>
+<p>Bootvorgang läuft …</p>
+<div style="width:200px;height:4px;border-radius:2px;background:#e0e0e0;overflow:hidden"><div id="g-boot-bar" style="height:100%;width:0;background:#167c80;transition:width 2.5s ease"></div></div>
+</div>`;
+setTimeout(()=>{const bar=$('#g-boot-bar');if(bar)bar.style.width='100%'},100);
+setTimeout(()=>O._lineageHome(),2800);
+},
+_lineageHome(){
+$('#g-body').innerHTML=`<div class="g-home">
+<div class="g-search"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg> Suche in LineageOS …</div>
+<div class="g-icons">
+<div class="g-icon" onclick="toast('LineageOS Phone')"><div style="background:#167c80">📞</div>Phone</div>
+<div class="g-icon" onclick="toast('LineageOS Messages')"><div style="background:#1a73e8">💬</div>Messages</div>
+<div class="g-icon" onclick="toast('LineageOS Browser')"><div style="background:#ea4335">🌐</div>Browser</div>
+<div class="g-icon" onclick="toast('LineageOS Camera')"><div style="background:#34a853">📷</div>Camera</div>
+<div class="g-icon" onclick="toast('LineageOS Files')"><div style="background:#fbbc04">📁</div>Files</div>
+<div class="g-icon" onclick="toast('LineageOS Music')"><div style="background:#ff6b8b">🎵</div>Music</div>
+<div class="g-icon" onclick="toast('LineageOS Settings')"><div style="background:#5f6368">⚙️</div>Settings</div>
+<div class="g-icon" onclick="toast('LineageOS Store')"><div style="background:#7c4dff">🛍️</div>Store</div>
+</div>
+<div class="g-card"><h4>Willkommen in LineageOS</h4><p>Android 13 · Build TQ2A.230505 · Simuliert in AgenOS</p></div>
+<div class="g-card"><h4>System</h4><p>Akkulaufzeit: 87% · TempRoot aktiv</p></div>
+<div style="margin-top:auto;text-align:center;padding:12px"><button class="g-btn outline" onclick="O._exitLineage()">Zurück zu AgenOS</button></div>
+</div>
+<div class="g-nav">
+<div class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 10l9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</div>
+<div onclick="toast('LineageOS Phone')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h4l2 5-2.5 1.5a11 11 0 0 0 6 6L15 14l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 2 6a2 2 0 0 1 2-2z"/></svg>Phone</div>
+<div onclick="toast('LineageOS Messages')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>Chat</div>
+<div onclick="toast('LineageOS Settings')"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</div>
+</div>`;
+},
+_exitLineage(){
+$('#google-ui').classList.remove('on');
+O.app('tripleos');
+toast('Zurück zu AgenOS');
+},
+dg(q){const L=[...BASE,FOT,...INST.filter(a=>S.inst.includes(a[0])),...STO.filter(a=>S.apps.includes(a[0])),...DOCK].filter(a=>a[1].toLowerCase().includes(q.toLowerCase())).sort((a,b)=>a[1].localeCompare(b[1]));$('#dgrid').innerHTML=L.map(ic).join('')||'<p style="grid-column:1/5;text-align:center;opacity:.6">Keine Apps gefunden</p>'}
 };
 window.O=O;
-/* ===== AgenOS 8.5 ===== */
-S=Object.assign({pin:null,fp:0,cred:null,al:60,apps:[],todo:[],nts:null,calls:[['Mira',Date.now()-6e5]],snk:0,seeded:0},S);
+/* ===== INIT ===== */
+S=Object.assign({pin:null,fp:0,cred:null,al:60,apps:[],todo:[],nts:null,calls:[['Mira',Date.now()-6e5]],snk:0,seeded:0,tempRooted:0,_tprootWorking:false,_tprootLog:'',lineageSetup:0,tripleosSetup:{}},S);
 const TS={},CNT={},AI={},AI2={};let hp=0,PHOTOS=[],lastAct=Date.now(),pinId=0,pinBuf='',MQ='';
 const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const TB=(id,items,a)=>`<div class="tbr" id="tb-${id}" style="--n:${items.length}"><i style="transform:translateX(${a*100}%)"></i>${items.map((t,i)=>`<div class="${i==a?'on':''}" onclick="O.tab2('${id}',${i})"><span>${t[0]}</span><small>${t[1]}</small></div>`).join('')}</div>`;
 const shell=(id,title,tabs,hd='')=>`<div class="hd"><h1>${title}</h1>${hd}</div><div class="bd tc" id="tc-${id}">${CNT[id]()}</div>${TB(id,tabs,TS[id]||0)}`;
 const hpos=()=>{$('#hs').style.transform=`translateX(${-hp*100}%)`;$('#dots').innerHTML=`<i class="${hp==0?'on':''}"></i><i class="${hp==1?'on':''}"></i>`};
-const dg=q=>{const L=[...BASE,FOT,...INST.filter(a=>S.inst.includes(a[0])),...STO.filter(a=>S.apps.includes(a[0])),...DOCK].filter(a=>a[1].toLowerCase().includes(q.toLowerCase())).sort((a,b)=>a[1].localeCompare(b[1]));$('#dgrid').innerHTML=L.map(ic).join('')||'<p style="grid-column:1/5;text-align:center;opacity:.6">Keine Apps gefunden</p>'};
 async function hash(s){try{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode('agen80:'+s));return[...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}catch(e){let h=5381;for(const c of 'agen80:'+s)h=h*33^c.charCodeAt(0);return String(h>>>0)}}
 Object.assign(O,{
 clean(){clearInterval(O.iv);cancelAnimationFrame(O.raf);if(O.rec&&O.rec.state==='recording'){try{O.rec.stop()}catch(e){}}O.stopCam()},
-drawer(v){const d=$('#drawer');if(v){d.querySelector('input').value='';dg('')}d.classList.toggle('on',!!v)},dq(v){dg(v)},
+drawer(v){const d=$('#drawer');if(v){d.querySelector('input').value='';dg('')}d.classList.toggle('on',!!v)},
 hpage(n){hp=Math.max(0,Math.min(1,n));hpos()},
-tab2(id,i){TS[id]=i;const t=$('#tb-'+id);if(!t)return;t.querySelector('i').style.transform=`translateX(${i*100}%)`;[...t.children].slice(1).forEach((c,j)=>c.classList.toggle('on',j==i));
- if(id==='cam'){CS.mode=i;$('#cpro').classList.toggle('on',i==3);$('#cm2').dataset.m=i;return}
- if(id==='music')MQ='';const c=$('#tc-'+id);if(!c)return;c.style.animation='none';void c.offsetWidth;c.style.animation='';c.innerHTML=CNT[id]();if(AI2[id])AI2[id]()},
-unlock(){if(S.pin)return O.auth();$('#lock').classList.add('gone')},
-pin(title,cb,cancel=true,fp=false){pinId++;pinBuf='';const p=$('#pinl');p._cb=cb;p.innerHTML=`<div class="pt">${title}</div><div class="pd"><i></i><i></i><i></i><i></i></div><div class="pk">${[1,2,3,4,5,6,7,8,9].map(k=>`<button onclick="O.pk('${k}')">${k}</button>`).join('')}${fp?'<button class="pz" onclick="O.fpAuth()">☝️</button>':'<span></span>'}<button onclick="O.pk('0')">0</button><button class="pz" onclick="O.pk('del')">⌫</button></div><div class="pc" onclick="O.pinX()">${cancel?'Abbrechen':''}</div>`;p.classList.add('on');if(fp&&S.cred)setTimeout(O.fpAuth,400)},
-async pk(k){const p=$('#pinl');if(k==='del')pinBuf=pinBuf.slice(0,-1);else if(pinBuf.length<4)pinBuf+=k;p.querySelectorAll('.pd i').forEach((e,i)=>e.classList.toggle('on',i<pinBuf.length));
- if(pinBuf.length===4){const v=pinBuf,id=pinId;pinBuf='';const r=await p._cb(v);if(r==='err'){const d=p.querySelector('.pd');d.classList.add('sh');if(navigator.vibrate)try{navigator.vibrate(60)}catch(e){}setTimeout(()=>{d.classList.remove('sh');d.querySelectorAll('i').forEach(e=>e.classList.remove('on'))},450)}else if(id===pinId)p.classList.remove('on')}},
-pinX(){$('#pinl').classList.remove('on');pinId++},
-auth(){O.pin('PIN eingeben',async v=>{if(await hash(v)===S.pin){$('#lock').classList.add('gone');return}return'err'},true,!!S.fp)},
-async fpAuth(){let ok=false;if(S.cred&&window.PublicKeyCredential){try{await navigator.credentials.get({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),allowCredentials:[{id:Uint8Array.from(atob(S.cred),c=>c.charCodeAt(0)),type:'public-key'}],userVerification:'required',timeout:30000}});ok=true}catch(e){toast('Fingerabdruck nicht erkannt')}}else{toast('Finger auflegen …');ok=await new Promise(r=>setTimeout(()=>r(true),900))}
- if(ok){$('#pinl').classList.remove('on');pinId++;$('#lock').classList.add('gone')}},
-pinSet(){O.pin('Neue PIN festlegen',a=>{O.pin('PIN bestätigen',async b=>{if(a!==b){toast('PINs stimmen nicht überein');return'err'}S.pin=await hash(a);save();toast('PIN gespeichert');rSet()})})},
-pinChg(){O.pin('Aktuelle PIN eingeben',async v=>{if(await hash(v)!==S.pin)return'err';O.pinSet()})},
-pinDel(){O.pin('Aktuelle PIN eingeben',async v=>{if(await hash(v)!==S.pin)return'err';S.pin=null;S.fp=0;S.cred=null;save();toast('PIN entfernt');rSet()})},
-async fpToggle(){if(!S.pin)return toast('Lege zuerst eine PIN fest');if(S.fp){S.fp=0;S.cred=null;save();rSet();return toast('Fingerabdruck entfernt')}
- try{const c=await navigator.credentials.create({publicKey:{challenge:crypto.getRandomValues(new Uint8Array(32)),rp:{name:'AgenOS'},user:{id:crypto.getRandomValues(new Uint8Array(16)),name:'agen',displayName:'AgenOS Nutzer'},pubKeyCredParams:[{type:'public-key',alg:-7},{type:'public-key',alg:-257}],authenticatorSelection:{authenticatorAttachment:'platform',userVerification:'required'},timeout:30000}});S.cred=btoa(String.fromCharCode(...new Uint8Array(c.rawId)));S.fp=1;toast('Echter Fingerabdruck eingerichtet')}catch(e){S.cred=null;S.fp=1;toast('Kein Biometrie-Sensor gefunden: Simulation aktiv')}save();rSet()},
-al(){const v=[0,30,60,300],i=(v.indexOf(S.al)+1)%v.length;S.al=v[i];save();rSet()}
+tab2(id,i){TS[id]=i;const t=$('#tb-'+id);if(!t)return;t.querySelector('i').style.transform=`translateX(${i*100}%)`;t.querySelectorAll('div').forEach((d,j)=>d.classList.toggle('on',j===i));const c=$('#tc-'+id);if(c)c.innerHTML=CNT[id]()}
 });
-PG.sec=()=>['Sperrbildschirm & Sicherheit',`<div class="grp"><div class="row" onclick="${S.pin?'O.pinChg()':'O.pinSet()'}"><div class="ci" style="background:#2f7cf6">🔢</div><div class="g">${S.pin?'PIN ändern':'PIN festlegen'}<div class="s">${S.pin?'4-stellige PIN aktiv':'Gerät mit PIN schützen'}</div></div></div>${S.pin?'<div class="row" onclick="O.pinDel()"><div class="ci" style="background:#ff453a">🗑</div><div class="g">PIN entfernen</div></div>':''}</div>
-<div class="grp"><div class="row" onclick="O.fpToggle()"><div class="ci" style="background:#ff7a45">☝️</div><div class="g">Fingerabdruck<div class="s">${S.fp?(S.cred?'Echte Biometrie des Geräts':'Simulierter Sensor'):'Aus'}</div></div><div class="tg ${S.fp?'on':''}"></div></div></div>
-<div class="grp"><div class="row" onclick="O.al()"><div class="ci" style="background:#6e5ce6">⏱</div><div class="g">Automatisch sperren<div class="s">${S.al?(S.al<60?S.al+' Sekunden':S.al/60+' Min.'):'Nie'}</div></div></div><div class="row" onclick="O.lockEdit()"><div class="ci" style="background:#ff375f">🔒</div><div class="g">Sperrbildschirm anpassen</div><span style="opacity:.35">›</span></div></div>`];
-const _cc=O.cc,_nc=O.nc;
-O.cc=v=>{_cc(v);if(v)$('#cc .cw').insertAdjacentHTML('beforeend','<div class="grab" onclick="O.cc(0)"></div>')};
-O.nc=v=>{_nc(v);if(v)$('#nc .cw').insertAdjacentHTML('beforeend','<div class="grab" onclick="O.nc(0)"></div>')};
-$('#cc').addEventListener('click',e=>{if(e.target.id==='cc'||e.target.classList.contains('cw'))O.cc(0)});
-$('#nc').addEventListener('click',e=>{if(e.target.id==='nc'||e.target.classList.contains('cw'))O.nc(0)});
-window.addEventListener('pointerdown',()=>lastAct=Date.now(),true);
-setInterval(()=>{if(S.al&&$('#lock').classList.contains('gone')&&open!=='cam'&&Date.now()-lastAct>S.al*1000)O.lock()},3000);
-(function(){const os=$('#os');let sx,sy,on=0;os.addEventListener('pointerdown',e=>{sx=e.clientX;sy=e.clientY;on=1});
-window.addEventListener('pointerup',e=>{if(!on)return;on=0;if(open||!$('#lock').classList.contains('gone')||$('#cc').classList.contains('on')||$('#nc').classList.contains('on')||sy<46||$('#pinl').classList.contains('on'))return;
-const dx=e.clientX-sx,dy=e.clientY-sy;if($('#drawer').classList.contains('on')){if(dy>90&&$('#dgrid').scrollTop<=0)O.drawer(0);return}
-if(Math.abs(dx)>60&&Math.abs(dx)>Math.abs(dy))O.hpage(dx<0?1:0);else if(dy<-70)O.drawer(1)});
-window.addEventListener('keydown',e=>{if(open==='snake'&&O.sd2){const m={ArrowUp:'u',ArrowDown:'d',ArrowLeft:'l',ArrowRight:'r'}[e.key];if(m){e.preventDefault();O.sd2(m)}}})})();
-/* ===== WETTER ===== */
-let W=null;
-const wxI=c=>c===0?'☀️':c<3?'⛅':c==3?'☁️':c<50?'🌫️':c<68?'🌧️':c<78?'❄️':c<83?'🌦️':'⛈️';
-const wxTxt=c=>c===0?'Klar':c<3?'Teils bewölkt':c==3?'Bedeckt':c<50?'Nebel':c<68?'Regen':c<78?'Schnee':c<83?'Schauer':'Gewitter';
-function wxDemo(){const h0=new Date().getHours(),C=[3,3,61,3,2,3,61];W={src:'Demo-Daten (offline)',cur:{t:5,f:2,c:3,w:18,h:84,uv:1,p:1012},sun:['08:30','16:05'],
-hr:[...Array(24)].map((_,i)=>{const h=(h0+i)%24;return{h,t:Math.round(4+3*Math.sin((h-9)/24*6.28)),c:C[(i>>2)%7],pop:[10,20,60,30,10,20,70][(i>>2)%7]}}),
-day:[...Array(7)].map((_,i)=>({d:new Date(Date.now()+i*864e5),hi:[7,8,6,5,7,9,6][i],lo:[2,3,1,0,2,4,2][i],c:[3,61,3,71,2,3,61][i],pop:[20,60,30,50,10,20,70][i]}))}}
-async function wxLoad(){try{const r=await fetch('https://api.open-meteo.com/v1/forecast?latitude=52.9&longitude=8.43&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m,relative_humidity_2m,surface_pressure&hourly=temperature_2m,weather_code,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max,sunrise,sunset,uv_index_max&timezone=auto&forecast_days=7');const j=await r.json(),c=j.current,s=Math.max(0,j.hourly.time.findIndex(t=>new Date(t)>=new Date(c.time)));
- W={src:'Live · Open-Meteo',cur:{t:Math.round(c.temperature_2m),f:Math.round(c.apparent_temperature),c:c.weather_code,w:Math.round(c.wind_speed_10m),h:c.relative_humidity_2m,uv:Math.round(j.daily.uv_index_max[0]),p:Math.round(c.surface_pressure)},sun:[j.daily.sunrise[0].slice(11),j.daily.sunset[0].slice(11)],
- hr:j.hourly.time.slice(s,s+24).map((t,k)=>({h:new Date(t).getHours(),t:Math.round(j.hourly.temperature_2m[s+k]),c:j.hourly.weather_code[s+k],pop:j.hourly.precipitation_probability[s+k]})),
- day:j.daily.time.map((t,k)=>({d:new Date(t),hi:Math.round(j.daily.temperature_2m_max[k]),lo:Math.round(j.daily.temperature_2m_min[k]),c:j.daily.weather_code[k],pop:j.daily.precipitation_probability_max[k]}))}}catch(e){}
- if(open==='weather'){const v=$('.wxv');if(v)v.style.background=wxBg();O.tab2('weather',TS.weather||0)}home()}
-const wxBg=()=>{const c=W.cur.c,h=new Date().getHours(),n=h<8||h>=17;return c>=80||(c>=61&&c<68)?'linear-gradient(180deg,#232b3d,#4b5d7a)':c>=71&&c<78?'linear-gradient(180deg,#6b7f99,#c5d3e3)':c>=3?(n?'linear-gradient(180deg,#141a2e,#3a4560)':'linear-gradient(180deg,#53657d,#98a8bb)'):(n?'linear-gradient(180deg,#0b1026,#27346b)':'linear-gradient(180deg,#2f80ed,#7fc4ff)')};
-CNT.weather=()=>{const c=W.cur,t=TS.weather||0,d0=W.day[0];
-if(t==0){const rain=(c.c>=51&&c.c<68)||c.c>=80,snow=c.c>=71&&c.c<78;
- const dr=(rain||snow)?[...Array(26)].map((_,i)=>`<i class="${snow?'sn':'dr'}" style="left:${(i*37)%100}%;animation-delay:${(i%9)*.13}s;animation-duration:${(snow?3:.9)+(i%4)*.2}s"></i>`).join(''):'';
- return`<div class="wh">${dr}<div class="wi">${wxI(c.c)}</div><div class="wt">${c.t}°</div><div style="font-size:1.2rem;font-weight:500">${wxTxt(c.c)}</div><div style="opacity:.75;margin-top:4px">Hoch ${d0.hi}° · Tief ${d0.lo}° · Gefühlt ${c.f}°</div></div>
- <div class="wc"><div class="wl">STÜNDLICH</div><div class="hrs">${W.hr.map((h,i)=>`<div class="hr"><small>${i?String(h.h).padStart(2,'0'):'Jetzt'}</small><span>${wxI(h.c)}</span><b>${h.t}°</b>${h.pop>=30?`<small style="color:#7fd1ff">${h.pop}%</small>`:'<small>&nbsp;</small>'}</div>`).join('')}</div></div>
- <div class="wg">${[['💨','Wind',c.w+' km/h'],['💧','Feuchte',c.h+'%'],['🔆','UV',c.uv]].map(x=>`<div class="wc" style="text-align:center"><div style="font-size:1.4rem">${x[0]}</div><b>${x[2]}</b><small style="display:block;opacity:.7">${x[1]}</small></div>`).join('')}</div>`}
-if(t==1){const lo=Math.min(...W.day.map(x=>x.lo)),hi=Math.max(...W.day.map(x=>x.hi)),r=hi-lo||1;
- return`<div class="wc"><div class="wl">7-TAGE-VORHERSAGE</div>${W.day.map((x,i)=>`<div class="wd"><b style="width:44px">${i?x.d.toLocaleDateString('de-DE',{weekday:'short'}):'Heute'}</b><span style="width:30px;font-size:1.3rem">${wxI(x.c)}</span><small style="width:34px;color:#7fd1ff">${x.pop>=30?x.pop+'%':''}</small><small style="width:26px;text-align:right;opacity:.7">${x.lo}°</small><div class="tbar"><i style="left:${(x.lo-lo)/r*100}%;right:${100-(x.hi-lo)/r*100}%"></i></div><b style="width:30px">${x.hi}°</b></div>`).join('')}</div>`}
-return`<div class="wg2">${[['🌡️','Gefühlt',c.f+'°'],['💨','Wind',c.w+' km/h'],['💧','Luftfeuchte',c.h+'%'],['⏲️','Luftdruck',c.p+' hPa'],['🔆','UV-Index',c.uv],['🌅','Sonne','↑ '+W.sun[0]+' ↓ '+W.sun[1]]].map(x=>`<div class="wc"><span style="font-size:1.4rem">${x[0]}</span><small style="display:block;opacity:.7;margin:6px 0 2px">${x[1]}</small><b style="font-size:1.1rem">${x[2]}</b></div>`).join('')}</div><p style="text-align:center;opacity:.55;font-size:.72rem;margin-top:14px">Wildeshausen · ${W.src}</p>`};
-APP.weather=()=>`<div class="wxv" style="background:${wxBg()}"></div>`+shell('weather','Wildeshausen',[['🌤️','Heute'],['📅','Vorhersage'],['📊','Details']],'<button class="bk" style="background:rgba(255,255,255,.15);color:#fff" onclick="O.wxr()">⟳</button>');
-O.wxr=()=>{toast('Aktualisiere …');wxLoad()};
-/* ===== MUSIK ===== */
-mus.l=['Ambient Horizon','Violet Signal','Night Mode','Deep Space','Morgentau','Neon Regen','Polarlicht','Stille See'];
-const MCOL=['#6a8bff,#8b5cf6','#ff7eb3,#8b5cf6','#0f2027,#2bc0e4','#f6d365,#fda085','#134e5e,#71b280','#ff9a8b,#ff6a88','#2b1055,#7597de','#141e30,#4fd1c5'],MR=[110,123.5,98,130.8,87.3,116.5,103.8,92.5],MK=[1,1.5,2,2.5,3];
-let AC=null,AN=[],mT0=Date.now(),mTm=null;
-function aStop(){AN.forEach(n=>{try{n.g.gain.linearRampToValueAtTime(0,AC.currentTime+.6);n.o.stop(AC.currentTime+.7);n.l.stop(AC.currentTime+.7)}catch(e){}});AN=[];clearInterval(mTm)}
-function aPlay(){aStop();try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();const r=MR[mus.i],m=AC.createGain();m.gain.value=.0001;m.connect(AC.destination);m.gain.exponentialRampToValueAtTime(.05+.25*S.vol/100,AC.currentTime+1.2);
- MK.forEach((k,j)=>{const o=AC.createOscillator(),g=AC.createGain(),l=AC.createOscillator(),lg=AC.createGain();o.type=j%2?'triangle':'sine';o.frequency.value=r*k*(j>2?2:1);l.frequency.value=.15+j*.07;lg.gain.value=.1;l.connect(lg);lg.connect(g.gain);g.gain.value=.16;o.connect(g);g.connect(m);o.start();l.start();AN.push({o,l,g:m,k:j})});
- mTm=setInterval(()=>{const ch=[1,.89,1.125,1.335][Math.random()*4|0];AN.forEach(n=>n.o.frequency.setTargetAtTime(r*MK[n.k]*(n.k>2?2:1)*ch,AC.currentTime,2))},6000);mT0=Date.now()}catch(e){toast('Audio nicht verfügbar')}}
-const mu=()=>{if(open==='music')O.tab2('music',TS.music||0)};
-Object.assign(O,{mt(){mus.on=!mus.on;mus.on?aPlay():aStop();cc();mu()},mp(d){mus.i=(mus.i+d+mus.l.length)%mus.l.length;mus.on=1;aPlay();cc();mu()},mplay(i){mus.i=i;mus.on=1;aPlay();cc();toast('▶ '+mus.l[i]);mu()},mq(v){MQ=v;$('#mlist').innerHTML=mlist()}});
-const mlist=()=>mus.l.map((f,i)=>({f,i})).filter(x=>x.f.toLowerCase().includes(MQ.toLowerCase())).map(x=>`<div class="row" onclick="O.mplay(${x.i})"><div class="ci" style="background:linear-gradient(140deg,${MCOL[x.i]});width:42px;height:42px">${mus.on&&mus.i==x.i?'🔊':'🎵'}</div><div class="g">${x.f}<div class="s">Agen Waves</div></div></div>`).join('')||'<div class="row" style="cursor:default"><div class="g" style="color:var(--tx2)">Nichts gefunden</div></div>';
-CNT.music=()=>{const t=TS.music||0,i=mus.i;
- if(t==1)return`<div style="text-align:center"><div class="alb ${mus.on?'sp':''}" style="background:linear-gradient(140deg,${MCOL[i]})">🎵</div><h2 style="margin-top:22px">${mus.l[i]}</h2><div style="color:var(--tx2)">Agen Waves</div><div class="mpb"><i style="animation-delay:${-(Date.now()-mT0)/1000}s;animation-play-state:${mus.on?'running':'paused'}"></i></div><div class="mctl"><button onclick="O.mp(-1)">⏮</button><button class="pl" onclick="O.mt()">${mus.on?'⏸':'▶'}</button><button onclick="O.mp(1)">⏭</button></div></div>`;
- return(t==2?`<div class="srch" style="padding:0"><input style="width:100%;background:none;border:0;padding:12px 16px;color:var(--tx);font:inherit;outline:0" placeholder="Titel suchen" oninput="O.mq(this.value)"></div>`:'')+`<div class="grp" id="mlist">${mlist()}</div>`};
-APP.music=()=>shell('music','Musik',[['🎶','Mediathek'],['▶️','Läuft'],['🔍','Suche']]);
-/* ===== TELEFON ===== */
-CNT.phone=()=>{const t=TS.phone||0;
- if(t==0)return`<div id="dn" style="text-align:center;font-size:2.2rem;font-weight:300;min-height:56px;letter-spacing:1px">${dial}</div><div class="dg">${'123456789*0#'.split('').map(k=>`<button class="dk2" onclick="O.dl('${k}')">${k}</button>`).join('')}</div><div style="display:flex;justify-content:center;gap:34px;align-items:center;padding:14px"><div style="width:44px"></div><button class="dk2" style="background:#30d158;color:#fff" onclick="O.call()">📞</button><button class="bk" style="background:none" onclick="O.dl('del')">⌫</button></div>`;
- if(t==1)return`<div class="grp">${S.calls.map(c=>`<div class="row" onclick="O.callN('${esc(c[0])}')"><div class="ci" style="background:#30d158">📞</div><div class="g">${esc(c[0])}<div class="s">${new Date(c[1]).toLocaleString('de-DE',{day:'2-digit',month:'2-digit',hour:'2-digit',minute:'2-digit'})}</div></div></div>`).join('')||'<div class="row" style="cursor:default"><div class="g" style="color:var(--tx2)">Keine Anrufe</div></div>'}</div>`;
- return`<div class="grp">${['Agen Support','Mira','Oma','Papa','Team'].map(n=>`<div class="row" onclick="O.callN('${n}')"><div class="ci" style="width:42px;height:42px;border-radius:50%">${n[0]}</div><div class="g">${n}</div><span style="opacity:.4">📞</span></div>`).join('')}</div>`};
-APP.phone=()=>shell('phone','Telefon',[['⌨️','Tastatur'],['🕘','Anrufe'],['👤','Kontakte']]);
-O.callN=n=>{S.calls.unshift([n,Date.now()]);S.calls=S.calls.slice(0,20);save();const t=String(n).replace(/[^\d+]/g,'');if(t){try{location.href='tel:'+t}catch(e){}}toast('Anruf: '+n);if(open==='phone'&&TS.phone==1)O.tab2('phone',1)};
-/* ===== NOTIZEN ===== */
-if(!S.nts)S.nts=[{id:1,t:'Willkommen',x:S.notes||'Willkommen bei AgenOS 8.5',fav:0,d:Date.now()}];
-CNT.notes=()=>{const t=TS.notes||0,L=S.nts.filter(n=>t==0||n.fav).sort((a,b)=>b.d-a.d);return`<div class="grp">${L.map(n=>`<div class="row" onclick="O.nOpen(${n.id})"><div class="g"><b>${esc(n.t||'Ohne Titel')}</b><div class="s">${esc((n.x||'Kein weiterer Text').slice(0,60))}</div></div>${n.fav?'⭐':''}</div>`).join('')||'<div class="row" style="cursor:default"><div class="g" style="color:var(--tx2)">Keine Notizen</div></div>'}</div>`};
-APP.notes=()=>shell('notes','Notizen',[['📝','Alle'],['⭐','Favoriten']],'<button class="bk" onclick="O.nNew()">＋</button>');
-Object.assign(O,{nNew(){const n={id:Date.now(),t:'',x:'',fav:0,d:Date.now()};S.nts.push(n);save();O.nOpen(n.id)},
-nOpen(id){const n=S.nts.find(x=>x.id===id);if(!n)return;$('#win-notes').innerHTML=`<div class="hd"><button class="bk" onclick="O.app('notes')">‹</button><div style="flex:1"></div><button class="bk" onclick="O.nFav(${id})">${n.fav?'⭐':'☆'}</button><button class="bk" onclick="O.nDel(${id})">🗑</button></div><div class="bd"><input class="nti" value="${esc(n.t)}" placeholder="Titel" oninput="O.nSet(${id},'t',this.value)"><textarea placeholder="Notiz schreiben …" oninput="O.nSet(${id},'x',this.value)">${esc(n.x)}</textarea></div>`},
-nSet(id,k,v){const n=S.nts.find(x=>x.id===id);if(n){n[k]=v;n.d=Date.now();save()}},nFav(id){const n=S.nts.find(x=>x.id===id);n.fav^=1;save();O.nOpen(id)},nDel(id){S.nts=S.nts.filter(x=>x.id!==id);save();O.app('notes')}});
-/* ===== STORE ===== */
-const DL={};
-const sbtn=a=>{const d=DL[a[0]];if(d!==undefined)return`<div class="rg" style="--p:${d}"><i></i></div>`;return S.apps.includes(a[0])?`<button class="sbt in" onclick="O.app('${a[0]}')">Öffnen</button>`:`<button class="sbt" onclick="O.dlApp('${a[0]}')">Laden</button>`};
-const scard=(a,rm)=>`<div class="row sc2" id="sc-${a[0]}" style="cursor:default"><div class="ic" style="background:${a[3]};width:56px;height:56px;border-radius:17px;font-size:1.6rem;color:#fff" onclick="O.sdet('${a[0]}')">${a[2]}</div><div class="g" onclick="O.sdet('${a[0]}')"><b>${a[1]}</b><div class="s">${a[4]} · ★ ${a[5]} · ${a[6]}</div></div>${rm?`<button class="sbt rm" onclick="O.rmApp('${a[0]}')">Entfernen</button>`:sbtn(a)}</div>`;
-CNT.store=()=>{const t=TS.store||0,h=STO[1];
- if(t==0)return`<div class="shero" style="background:${h[3]}"><em>${h[2]}</em><small>APP DES TAGES</small><h2>${h[1]}</h2><p>${h[7].slice(0,70)}…</p><div>${sbtn(h)}</div></div><div class="sec">Beliebt</div><div class="grp">${STO.map(a=>scard(a)).join('')}</div>`;
- if(t==1)return`<div class="grp">${STO.filter(a=>a[4]==='Spiele').map(a=>scard(a)).join('')||'<div class="row"><div class="g" style="color:var(--tx2)">Bald mehr Spiele</div></div>'}</div>`;
- if(t==2)return`<div class="grp">${STO.filter(a=>a[4]!=='Spiele').map(a=>scard(a)).join('')}</div>`;
- return`<div class="sec">Systemapps</div><div class="grp">${INST.filter(a=>S.inst.includes(a[0])).map(a=>`<div class="row" style="cursor:default" onclick="O.app('${a[0]}')"><div class="ic" style="background:${a[3]};width:46px;height:46px;border-radius:14px;color:#fff">${a[2]}</div><div class="g"><b>${a[1]}</b></div><span style="color:var(--acc);font-weight:700;font-size:.8rem">Öffnen</span></div>`).join('')}</div><div class="sec">Aus dem Store</div><div class="grp">${STO.filter(a=>S.apps.includes(a[0])).map(a=>scard(a,1)).join('')||'<div class="row" style="cursor:default"><div class="g" style="color:var(--tx2)">Noch nichts geladen</div></div>'}</div>`};
-APP.store=()=>shell('store','Store',[['✨','Heute'],['🎮','Spiele'],['🧰','Tools'],['⬇️','Installiert']]);
-Object.assign(O,{dlApp(id){if(DL[id]!==undefined||S.apps.includes(id))return;const a=STO.find(x=>x[0]===id);DL[id]=0;const e=$('#sc-'+id+' .sbt');if(e)e.outerHTML=sbtn(a);
- const iv=setInterval(()=>{DL[id]=Math.min(100,DL[id]+1+Math.random()*12|0);const r=$('#sc-'+id+' .rg');if(r)r.style.setProperty('--p',DL[id]);if(DL[id]>=100){clearInterval(iv);delete DL[id];S.apps.push(id);save();home();toast(a[1]+' installiert ✓');if(open==='store'&&$('#tc-store'))O.tab2('store',TS.store||0)}},170)},
-rmApp(id){S.apps=S.apps.filter(x=>x!==id);save();home();toast('Entfernt');O.tab2('store',TS.store||0)},
-sdet(id){const a=STO.find(x=>x[0]===id);$('#win-store').innerHTML=`<div class="hd"><button class="bk" onclick="O.app('store')">‹</button></div><div class="bd" style="text-align:center"><div class="ic" style="background:${a[3]};width:110px;height:110px;border-radius:32px;font-size:3.4rem;margin:0 auto 14px;color:#fff;animation:rowin .6s var(--sp) both">${a[2]}</div><h2>${a[1]}</h2><div style="color:var(--tx2)">${a[4]}</div><div style="display:flex;justify-content:center;gap:34px;margin:18px 0"><div><b>★ ${a[5]}</b><small style="display:block;color:var(--tx2)">Bewertung</small></div><div><b>${a[6]}</b><small style="display:block;color:var(--tx2)">Größe</small></div><div><b>4+</b><small style="display:block;color:var(--tx2)">Alter</small></div></div><div id="sc-${id}" style="display:flex;justify-content:center">${sbtn(a)}</div><p style="text-align:left;margin-top:22px;line-height:1.55;color:var(--tx2)">${a[7]}</p></div>`}});
-/* ===== STORE-APPS ===== */
-const bh=(t,ex='')=>`<div class="hd"><button class="bk" onclick="O.home()">‹</button><h1 style="font-size:1.4rem">${t}</h1>${ex}</div>`;
-APP.snake=()=>bh('Snake','<b id="sk-s" style="color:var(--acc)">0</b>')+`<div class="bd" style="text-align:center"><canvas id="skc" width="340" height="340" style="width:100%;max-width:360px;border-radius:24px;background:var(--card);touch-action:none"></canvas><div id="sk-m" style="margin:12px;color:var(--tx2)">Bestwert: ${S.snk} · Wischen oder Pfeile</div><div class="skp">${[['⬆','u'],['⬅','l'],['➡','r'],['⬇','d']].map(k=>`<button onclick="O.sd2('${k[1]}')">${k[0]}</button>`).join('')}</div></div>`;
-AI.snake=()=>{const c=$('#skc'),x=c.getContext('2d'),N=17,Z=20;let s=[[8,8],[7,8],[6,8]],d='r',nd='r',f=[12,8],sc=0,go=0,tx,ty;
- O.sd2=k=>{const o={u:'d',d:'u',l:'r',r:'l'};if(o[k]!==d)nd=k};
- c.onpointerdown=e=>{tx=e.clientX;ty=e.clientY};c.onpointerup=e=>{const dx=e.clientX-tx,dy=e.clientY-ty;if(Math.max(Math.abs(dx),Math.abs(dy))<15){if(go)O.app('snake');return}O.sd2(Math.abs(dx)>Math.abs(dy)?(dx>0?'r':'l'):(dy>0?'d':'u'))};
- const draw=()=>{x.clearRect(0,0,340,340);x.fillStyle='rgba(128,128,140,.08)';for(let i=0;i<N;i++)for(let j=0;j<N;j++)if((i+j)%2)x.fillRect(i*Z,j*Z,Z,Z);x.fillStyle='#ff453a';x.beginPath();x.arc(f[0]*Z+10,f[1]*Z+10,7,0,7);x.fill();s.forEach((p,i)=>{x.fillStyle=i?S.acc:'#fff';x.globalAlpha=1-i/(s.length+6);x.beginPath();x.roundRect(p[0]*Z+1,p[1]*Z+1,Z-2,Z-2,6);x.fill()});x.globalAlpha=1};
- const step=()=>{d=nd;const h=[s[0][0]+(d=='r')-(d=='l'),s[0][1]+(d=='d')-(d=='u')];
-  if(h[0]<0||h[1]<0||h[0]>=N||h[1]>=N||s.some(p=>p[0]==h[0]&&p[1]==h[1])){go=1;clearInterval(O.iv);if(sc>S.snk){S.snk=sc;save()}$('#sk-m').textContent='Game Over · Tippe zum Neustart · Bestwert '+S.snk;return}
-  s.unshift(h);if(h[0]==f[0]&&h[1]==f[1]){sc++;$('#sk-s').textContent=sc;do{f=[Math.random()*N|0,Math.random()*N|0]}while(s.some(p=>p[0]==f[0]&&p[1]==f[1]));clearInterval(O.iv);O.iv=setInterval(step,Math.max(70,150-sc*4))}else s.pop();draw()};
- draw();O.iv=setInterval(step,150)};
-APP.paint=()=>bh('Zeichnen','<button class="bk" onclick="O.pu()">↩</button><button class="bk" onclick="O.pc()">🗑</button><button class="bk" onclick="O.ps()">💾</button>')+`<div class="bd" style="padding-bottom:20px"><canvas id="pc" width="700" height="900" style="width:100%;height:56vh;border-radius:24px;background:#fff;touch-action:none;box-shadow:0 10px 30px -14px #0006"></canvas><div class="sw" style="justify-content:center">${['#111','#ff453a','#ff9f0a','#ffd60a','#30d158','#0a84ff','#bf5af2','#ffffff'].map(c=>`<i style="background:${c};box-shadow:inset 0 0 0 1px #0003" onclick="O.pcol('${c}')"></i>`).join('')}</div><input type=range min=2 max=40 value=8 oninput="O.pw=+this.value"></div>`;
-AI.paint=()=>{const c=$('#pc'),x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,700,900);x.lineCap=x.lineJoin='round';let col='#111',on=0,st=[];O.pw=8;
- const pt=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)*700/r.width,(e.clientY-r.top)*900/r.height]},snap2=()=>{st.push(x.getImageData(0,0,700,900));if(st.length>10)st.shift()};
- c.onpointerdown=e=>{snap2();on=1;c.setPointerCapture(e.pointerId);const p=pt(e);x.strokeStyle=col;x.lineWidth=O.pw;x.beginPath();x.moveTo(p[0],p[1]);x.lineTo(p[0]+.1,p[1]);x.stroke()};
- c.onpointermove=e=>{if(!on)return;const p=pt(e);x.strokeStyle=col;x.lineWidth=O.pw;x.lineTo(p[0],p[1]);x.stroke();x.beginPath();x.moveTo(p[0],p[1])};c.onpointerup=()=>{on=0};
- O.pcol=k=>{col=k};O.pu=()=>{const s=st.pop();if(s)x.putImageData(s,0,0)};O.pc=()=>{snap2();x.fillStyle='#fff';x.fillRect(0,0,700,900)};
- O.ps=()=>{c.toBlob(b=>{mPut({id:Date.now()+'',k:'img',blob:b,t:Date.now(),w:700,h:900,fav:0,src:'Zeichnen'}).then(()=>toast('In Fotos gespeichert'))},'image/jpeg',.92)}};
-const tdl=()=>{const n=S.todo.filter(t=>t.d).length;return`<div style="padding:4px 12px;color:var(--tx2);font-size:.85rem">${n} von ${S.todo.length} erledigt</div><div class="prog"><i style="width:${S.todo.length?n/S.todo.length*100:0}%"></i></div><div class="grp">${S.todo.map((t,i)=>`<div class="row" style="cursor:default"><div class="rd2 ${t.d?'on':''}" onclick="O.tdt(${i})"></div><div class="g" style="${t.d?'text-decoration:line-through;opacity:.5':''}">${esc(t.t)}</div><button class="bk" style="width:30px;height:30px" onclick="O.tdx(${i})">✕</button></div>`).join('')||'<div class="row" style="cursor:default"><div class="g" style="color:var(--tx2)">Alles erledigt 🎉</div></div>'}</div>`};
-APP.todo=()=>bh('Aufgaben')+`<div class="bd"><div class="srch" style="padding:0;display:flex"><input id="tdi" style="flex:1;background:none;border:0;padding:14px 16px;color:var(--tx);font:inherit;outline:0" placeholder="Neue Aufgabe …" onkeydown="if(event.key==='Enter')O.tda()"><button class="bk" style="margin:6px;background:var(--acc);color:#fff" onclick="O.tda()">＋</button></div><div id="tdl">${tdl()}</div></div>`;
-Object.assign(O,{tda(){const i=$('#tdi');if(!i||!i.value.trim())return;S.todo.unshift({t:i.value.trim(),d:0});i.value='';save();$('#tdl').innerHTML=tdl()},tdt(i){S.todo[i].d^=1;save();$('#tdl').innerHTML=tdl()},tdx(i){S.todo.splice(i,1);save();$('#tdl').innerHTML=tdl()}});
-let SW={t:0,on:0,s:0,l:[]};
-const swf=ms=>{const m=Math.floor(ms/6e4),s=Math.floor(ms%6e4/1e3),c=Math.floor(ms%1e3/10);return String(m).padStart(2,'0')+':'+String(s).padStart(2,'0')+'.'+String(c).padStart(2,'0')},swe=()=>SW.t+(SW.on?Date.now()-SW.s:0),swL=()=>SW.l.map((x,i)=>`<div class="row" style="cursor:default"><div class="g">Runde ${SW.l.length-i}</div><b>${swf(x)}</b></div>`).join('');
-APP.stopw=()=>bh('Stoppuhr')+`<div class="bd" style="text-align:center"><div id="swt" style="font-size:4rem;font-weight:200;margin:50px 0 30px;font-variant-numeric:tabular-nums">00:00.00</div><div style="display:flex;gap:14px"><button class="btn g2" id="swr" onclick="O.swl()">Runde</button><button class="btn" id="swb" onclick="O.sws()">Start</button></div><div class="grp" id="swl" style="margin-top:20px"></div></div>`;
-AI.stopw=()=>{const up=()=>{const e=$('#swt');if(e)e.textContent=swf(swe())},lab=()=>{$('#swb').textContent=SW.on?'Stopp':'Start';$('#swr').textContent=!SW.on&&SW.t?'Zurücksetzen':'Runde'};up();$('#swl').innerHTML=swL();lab();if(SW.on)O.iv=setInterval(up,33);
- O.sws=()=>{if(SW.on){SW.t=swe();SW.on=0;clearInterval(O.iv)}else{SW.s=Date.now();SW.on=1;O.iv=setInterval(up,33)}lab()};
- O.swl=()=>{if(!SW.on&&SW.t){SW={t:0,on:0,s:0,l:[]};up();$('#swl').innerHTML=''}else if(SW.on)SW.l.unshift(swe());$('#swl').innerHTML=swL();lab()}};
-/* ===== MEDIEN-DB ===== */
-let db,MEM=[];
-const idb=()=>db?Promise.resolve(db):new Promise((res,rej)=>{try{const r=indexedDB.open('agen80',1);r.onupgradeneeded=()=>r.result.createObjectStore('m',{keyPath:'id'});r.onsuccess=()=>res(db=r.result);r.onerror=()=>rej(r.error)}catch(e){rej(e)}});
-const dbx=(m,f)=>idb().then(d=>new Promise((res,rej)=>{const t=d.transaction('m',m),r=f(t.objectStore('m'));t.oncomplete=()=>res(r.result);t.onerror=()=>rej(t.error)}));
-const mAll=()=>dbx('readonly',s=>s.getAll()).catch(()=>MEM.slice()),mPut=o=>dbx('readwrite',s=>s.put(o)).catch(()=>{MEM.push(o)}),mDel=id=>dbx('readwrite',s=>s.delete(id)).catch(()=>{MEM=MEM.filter(x=>x.id!==id)});
-const pstore=p=>{const q=Object.assign({},p);delete q.u;return mPut(q)};
-async function seed(){const a=await mAll();if(a.length||S.seeded)return;S.seeded=1;save();
- const N=[['Morgenrot','#ff9a8b,#ff6a88,#8a6bff'],['Nordsee','#0f2027,#2c5364,#4fd1c5'],['Herbstwald','#42275a,#734b6d,#f7971e'],['Lichtung','#134e5e,#71b280,#f6d365'],['Abendblau','#141e30,#243b55,#7597de'],['Pastell','#a8c0ff,#c7a6f5,#ffc3d8'],['Glut','#2b1055,#ff5f6d,#ffc371'],['Eis','#e0eafc,#9ad0ec,#5a8dee']];
- for(let i=0;i<N.length;i++){const c=document.createElement('canvas');c.width=1200;c.height=900;const x=c.getContext('2d'),g=x.createLinearGradient(0,0,1200,900);N[i][1].split(',').forEach((k,j,A)=>g.addColorStop(j/(A.length-1),k));x.fillStyle=g;x.fillRect(0,0,1200,900);
-  x.fillStyle='rgba(255,255,255,.35)';x.beginPath();x.arc(840,280,110,0,7);x.fill();x.fillStyle='rgba(0,0,0,.22)';x.beginPath();x.moveTo(0,900);x.lineTo(0,640);x.quadraticCurveTo(300,480,600,640);x.quadraticCurveTo(900,800,1200,560);x.lineTo(1200,900);x.fill();
-  const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.85));await mPut({id:'s'+i,k:'img',blob:b,t:Date.now()-i*6e7,w:1200,h:900,fav:i==1?1:0,src:N[i][0]})}}
-/* ===== FOTOS ===== */
-let PU=[],V=0,pdq=0;
-const pload=async()=>{PU.forEach(u=>URL.revokeObjectURL(u));PU=[];PHOTOS=(await mAll()).sort((a,b)=>b.t-a.t);PHOTOS.forEach(p=>{p.u=URL.createObjectURL(p.blob);PU.push(p.u)})};
-CNT.photos=()=>{const t=TS.photos||0,L=PHOTOS.filter(p=>t==0||(t==1&&p.k=='img')||(t==2&&p.k=='vid')||(t==3&&p.fav));
- if(!L.length)return'<div style="text-align:center;color:var(--tx2);margin-top:90px"><div style="font-size:3rem">🖼️</div>Keine Medien</div>';
- let o='',last='';const td=new Date();
- L.forEach((p,n)=>{const d=new Date(p.t),k=d.toDateString(),lab=k==td.toDateString()?'Heute':k==new Date(td-864e5).toDateString()?'Gestern':d.toLocaleDateString('de-DE',{weekday:'long',day:'numeric',month:'long'});
-  if(k!=last){if(last)o+='</div>';o+=`<div class="pday">${lab}</div><div class="pgrid">`;last=k}
-  o+=`<div style="background-image:url(${p.u});animation-delay:${Math.min(n,20)*25}ms" onclick="O.pv(${PHOTOS.indexOf(p)})">${p.k=='vid'?'<span class="pv">▶</span>':''}${p.fav?'<span class="pf">♥</span>':''}</div>`});
- return o+'</div>'+`<div style="text-align:center;color:var(--tx2);font-size:.8rem;margin:20px">${PHOTOS.filter(p=>p.k=='img').length} Fotos · ${PHOTOS.filter(p=>p.k=='vid').length} Videos</div>`};
-APP.photos=()=>shell('photos','Fotos',[['🖼️','Alle'],['📷','Fotos'],['🎬','Videos'],['♥','Favoriten']]);
-AI.photos=async()=>{await seed();await pload();if(open==='photos'&&$('#tc-photos'))O.tab2('photos',TS.photos||0)};
-Object.assign(O,{pv(i){V=i;const p=PHOTOS[i];if(!p)return;const w=$('#win-photos');let f=$('#fv');if(!f){f=document.createElement('div');f.id='fv';w.appendChild(f)}
- const d=new Date(p.t);f.innerHTML=`<div class="fvt"><button class="bk" style="background:rgba(255,255,255,.15);color:#fff" onclick="O.pvx()">‹</button><div style="flex:1"><b>${d.toLocaleDateString('de-DE',{day:'numeric',month:'long',year:'numeric'})}</b><br><small style="opacity:.7">${d.toLocaleTimeString('de-DE',{hour:'2-digit',minute:'2-digit'})}</small></div><button class="bk" style="background:rgba(255,255,255,.15);color:#fff" onclick="O.pfav()">${p.fav?'♥':'♡'}</button></div>${p.k=='vid'?`<video src="${p.u}" controls autoplay playsinline></video>`:`<img src="${p.u}">`}<div class="fvb"><button onclick="O.pnav(-1)">‹</button><button onclick="O.pinfo()">ⓘ</button><button onclick="O.pdel()">🗑</button><button onclick="O.pnav(1)">›</button></div>`;
- let sx=0;f.onpointerdown=e=>{sx=e.clientX};f.onpointerup=e=>{const dx=e.clientX-sx;if(Math.abs(dx)>70)O.pnav(dx<0?1:-1)};requestAnimationFrame(()=>f.classList.add('on'))},
-pvx(){const f=$('#fv');if(f){f.classList.remove('on');setTimeout(()=>f.remove(),350)}},
-pnav(d){if(!PHOTOS.length)return;O.pv((V+d+PHOTOS.length)%PHOTOS.length)},
-pfav(){const p=PHOTOS[V];p.fav^=1;pstore(p);O.pv(V);O.tab2('photos',TS.photos||0)},
-pinfo(){const p=PHOTOS[V];toast(`${p.w}×${p.h} · ${(p.w*p.h/1e6).toFixed(1)} MP · ${(p.blob.size/1048576).toFixed(1)} MB`)},
-pdel(){if(!pdq){pdq=1;toast('Nochmal tippen zum Löschen');setTimeout(()=>pdq=0,2000);return}pdq=0;const p=PHOTOS[V];mDel(p.id);URL.revokeObjectURL(p.u);PHOTOS.splice(V,1);O.tab2('photos',TS.photos||0);if(!PHOTOS.length)O.pvx();else O.pv(Math.min(V,PHOTOS.length-1));toast('Gelöscht')}});
-/* ===== KAMERA ===== */
-const CS={mode:0,mp:12,face:'environment',zoom:1,grid:0,flash:0,timer:0,iso:400,ev:0,wb:5500,rec:0,pano:null};
-const MPR={12:[4000,3000],50:[8192,6144],108:[12000,9000]},MPC={12:4032,50:8192,108:12000};
-APP.cam=()=>`<div class="cm2" id="cm2" data-m="${CS.mode}"><div class="vf" id="vf"><video id="cv" autoplay playsinline muted></video><canvas id="cdm" width="480" height="640"></canvas></div><div class="g3 ${CS.grid?'on':''}" id="g3"></div><div class="fring" id="fring"></div><div class="fl" id="cfl"></div><div id="cnt"></div><div class="pbarw"><i id="pbar"></i></div>
-<div class="ctop"><div class="cchip" onclick="O.cflash()" id="c-fl">⚡ ${CS.flash?'Ein':'Aus'}</div><div class="cchip" id="c-rec" style="display:none">● 00:00</div><div class="cchip" onclick="O.cmp()" id="c-mp">${CS.mp} MP</div><div class="cchip" onclick="O.ctm()" id="c-tm">⏱ ${CS.timer?CS.timer+'s':'Aus'}</div><div class="cchip" onclick="O.cgr()">⌗</div></div>
-<div class="cpro ${CS.mode==3?'on':''}" id="cpro">${[['ISO','iso',100,3200,100],['EV','ev',-3,3,.5],['WB','wb',2500,8000,100]].map(r=>`<div class="pr"><small>${r[0]}</small><input type=range min=${r[2]} max=${r[3]} step=${r[4]} value=${CS[r[1]]} oninput="O.cpr('${r[1]}',this.value)"><b id="pv-${r[1]}">${CS[r[1]]}</b></div>`).join('')}</div>
-<div class="czoom">${[1,2,3,5].map(z=>`<div class="zb ${CS.zoom==z?'on':''}" onclick="O.cz(${z})">${z}×</div>`).join('')}</div>
-<div class="crow" id="crow"><div class="cthumb" id="cth" onclick="O.app('photos')"></div><div class="shu" onclick="O.shoot()"><i></i></div><div class="cflip" onclick="O.cflip()">🔄</div></div>
-<div class="msh" id="msh"></div>${TB('cam',[['📷','Foto'],['🎬','Video'],['🌄','Panorama'],['⚙️','PRO']],CS.mode)}</div>`;
-const filt=()=>{const b=Math.max(.3,1+CS.ev*.16+Math.log2(CS.iso/400)*.1),w=(5500-CS.wb)/3000;return`brightness(${b.toFixed(2)})`+(w>0?` sepia(${(w*.5).toFixed(2)}) saturate(${(1+w*.3).toFixed(2)})`:` hue-rotate(${(w*18).toFixed(0)}deg) saturate(${(1-w*.15).toFixed(2)})`)};
-const src=()=>{const v=$('#cv');return O.st&&v&&v.videoWidth?v:$('#cdm')};
-function frame(maxL){const s=src(),sw=s.videoWidth||s.width,sh=s.videoHeight||s.height,z=CS.zoom,cw=sw/z,ch=sh/z,k=Math.min(1,maxL/Math.max(cw,ch)),c=document.createElement('canvas');c.width=Math.round(cw*k);c.height=Math.round(ch*k);const x=c.getContext('2d');x.filter=filt();x.drawImage(s,(sw-cw)/2,(sh-ch)/2,cw,ch,0,0,c.width,c.height);return c}
-const shotFlash=()=>{const f=$('#cfl');if(!f)return;f.style.animationDuration=CS.flash?'.9s':'.4s';f.classList.remove('go');void f.offsetWidth;f.classList.add('go')};
-const clk=()=>{try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();const o=AC.createOscillator(),g=AC.createGain();o.frequency.value=1800;g.gain.setValueAtTime(.12,AC.currentTime);g.gain.exponentialRampToValueAtTime(.001,AC.currentTime+.08);o.connect(g);g.connect(AC.destination);o.start();o.stop(AC.currentTime+.09)}catch(e){}};
-const thumb=()=>mAll().then(a=>{const l=a.filter(x=>x.k=='img').sort((x,y)=>y.t-x.t)[0],e=$('#cth');if(e&&l)e.style.backgroundImage=`url(${URL.createObjectURL(l.blob)})`});
-function drawDemo(){const c=$('#cdm');if(!c)return;if(c.style.display!=='none'){const x=c.getContext('2d'),t=Date.now()/1000,g=x.createLinearGradient(0,0,480,640);g.addColorStop(0,`hsl(${220+Math.sin(t/3)*30},60%,30%)`);g.addColorStop(1,`hsl(${300+Math.cos(t/4)*40},60%,40%)`);x.fillStyle=g;x.fillRect(0,0,480,640);x.fillStyle='rgba(255,255,255,.25)';x.beginPath();x.arc(240+Math.sin(t)*120,260+Math.cos(t*.7)*80,70,0,7);x.fill();x.fillStyle='rgba(255,255,255,.6)';x.font='600 18px system-ui';x.textAlign='center';x.fillText('Demo-Sucher · keine Kamera',240,600)}O.raf=requestAnimationFrame(drawDemo)}
-async function startCam(){O.stopCam();const v=$('#cv'),dm=$('#cdm');if(!v)return;
- try{if(S.cam==='deny')throw 0;const r=MPR[CS.mp];O.st=await navigator.mediaDevices.getUserMedia({video:{facingMode:CS.face,width:{ideal:r[0]},height:{ideal:r[1]}},audio:false});v.srcObject=O.st;v.style.display='';dm.style.display='none';S.cam='ok';save();O.cz(CS.zoom)}
- catch(e){v.style.display='none';dm.style.display='';toast(S.cam==='deny'?'Kamera gesperrt · Demo-Sucher':'Keine Kamera · Demo-Sucher aktiv')}}
-AI.cam=async()=>{await seed();thumb();$('#vf').style.filter=filt();$('#vf').style.setProperty('--z',CS.zoom);startCam();drawDemo();
- $('#vf').onpointerdown=e=>{const r=$('#fring'),b=$('#cm2').getBoundingClientRect();r.style.left=(e.clientX-b.left)+'px';r.style.top=(e.clientY-b.top)+'px';r.classList.remove('go');void r.offsetWidth;r.classList.add('go')}};
-Object.assign(O,{
-cflash(){CS.flash^=1;$('#c-fl').textContent='⚡ '+(CS.flash?'Ein':'Aus')},
-ctm(){CS.timer=[0,3,10][([0,3,10].indexOf(CS.timer)+1)%3];$('#c-tm').textContent='⏱ '+(CS.timer?CS.timer+'s':'Aus')},
-cgr(){CS.grid^=1;$('#g3').classList.toggle('on',!!CS.grid)},
-cz(z){CS.zoom=z;$('#vf').style.setProperty('--z',z);document.querySelectorAll('.zb').forEach(e=>e.classList.toggle('on',parseFloat(e.textContent)==z))},
-cflip(){CS.face=CS.face==='environment'?'user':'environment';startCam()},
-cpr(k,v){CS[k]=+v;$('#pv-'+k).textContent=v;$('#vf').style.filter=filt()},
-cmp(){const s=$('#msh');s.innerHTML=`<b>Auflösung</b>${[[12,'Standard · schnell und klein'],[50,'Hohe Auflösung · mehr Details'],[108,'Maximum · für Zuschnitte und Ausdrucke']].map(m=>`<div class="mo ${CS.mp==m[0]?'on':''}" onclick="O.cmps(${m[0]})"><b>${m[0]} MP</b><small>${m[1]}</small></div>`).join('')}<small style="opacity:.6;display:block;margin-top:12px">Die tatsächliche Auflösung hängt von der Kamera deines Geräts ab.</small>`;s.classList.add('on')},
-cmps(m){CS.mp=m;$('#c-mp').textContent=m+' MP';$('#msh').classList.remove('on');startCam()},
-async shoot(){if(CS.mode==1)return O.vrec();if(CS.mode==2)return O.pano();
- if(CS.timer){const n=$('#cnt');for(let i=CS.timer;i>0;i--){n.textContent=i;n.className='on';await new Promise(r=>setTimeout(r,1000))}n.className='';n.textContent=''}
- const c=frame(MPC[CS.mp]);shotFlash();clk();const b=await new Promise(r=>c.toBlob(r,'image/jpeg',.9));await mPut({id:Date.now()+'',k:'img',blob:b,t:Date.now(),w:c.width,h:c.height,fav:0,src:'Kamera',mp:CS.mp});thumb();toast(`Foto gespeichert · ${(c.width*c.height/1e6).toFixed(1)} MP`)},
-async vrec(){const w=$('#cm2');if(CS.rec){O.rec.stop();return}let st=O.st||$('#cdm').captureStream(30);
- try{try{const a=await navigator.mediaDevices.getUserMedia({audio:true});st=new MediaStream([...st.getVideoTracks(),...a.getAudioTracks()]);O.at=a}catch(e){}
- const ch=[];O.rec=new MediaRecorder(st);O.rec.ondataavailable=e=>{if(e.data.size)ch.push(e.data)};
- O.rec.onstop=async()=>{clearInterval(CS.rt);CS.rec=0;w.classList.remove('rec');const r=$('#c-rec');if(r)r.style.display='none';if(O.at){O.at.getTracks().forEach(t=>t.stop());O.at=null}const v=$('#cv'),b=new Blob(ch,{type:O.rec.mimeType||'video/webm'});await mPut({id:Date.now()+'',k:'vid',blob:b,t:Date.now(),w:(v&&v.videoWidth)||480,h:(v&&v.videoHeight)||640,fav:0,src:'Kamera'});toast('Video gespeichert')};
- O.rec.start();CS.rec=1;w.classList.add('rec');const t0=Date.now(),r=$('#c-rec');r.style.display='';CS.rt=setInterval(()=>{const s=Math.floor((Date.now()-t0)/1e3);r.textContent='● '+String(s/60|0).padStart(2,'0')+':'+String(s%60).padStart(2,'0')},500)}catch(e){toast('Aufnahme nicht möglich')}},
-async pano(){if(CS.pano){CS.pano.stop=1;return}const P=CS.pano={stop:0,f:[]},w=$('#cm2');w.classList.add('pano');toast('Langsam nach rechts schwenken · erneut tippen = Ende');
- for(let i=0;i<14&&!P.stop;i++){P.f.push(frame(900));$('#pbar').style.width=(i+1)/14*100+'%';await new Promise(r=>setTimeout(r,450))}
- CS.pano=null;w.classList.remove('pano');$('#pbar').style.width=0;if(P.f.length<2)return toast('Zu kurz für ein Panorama');
- const sw=Math.round(P.f[0].width*.14),H=P.f[0].height,out=document.createElement('canvas');out.width=sw*P.f.length;out.height=H;const x=out.getContext('2d');P.f.forEach((f,i)=>x.drawImage(f,(f.width-sw)/2,0,sw,H,i*sw,0,sw,H));
- shotFlash();clk();const b=await new Promise(r=>out.toBlob(r,'image/jpeg',.88));await mPut({id:Date.now()+'',k:'img',blob:b,t:Date.now(),w:out.width,h:H,fav:0,src:'Panorama'});thumb();toast('Panorama gespeichert')}
-});
-
-/* ===== 8.5 ===== */
-if(S.perf===undefined)S.perf=(navigator.hardwareConcurrency||4)<6?1:0;S.autoTheme=S.autoTheme||0;
-let LT=[240,600];window.addEventListener('pointerdown',e=>{const r=$('#os').getBoundingClientRect();LT=[e.clientX-r.left,e.clientY-r.top]},true);
-$('#lkt').innerHTML=ico('torch',22);document.querySelector('.lkb[data-a="cam"]').innerHTML=ico('cam',22);
-PG.aria=()=>['Aria AI',`<div class="ar"><div class="orb"></div><h2>Aria AI</h2><p>Dein persönlicher Assistent für Schreiben, Zusammenfassen und mehr.</p></div>
-<div class="grp"><div class="row" onclick="O.aria()"><div class="g"><b>Aria AI aktivieren</b><div class="s">Intelligente Funktionen auf deinem Gerät</div></div><div class="tg"></div></div></div>
-<div class="sec">Funktionen</div><div class="grp">${[['Schreibhilfe','Texte umformulieren und korrigieren','pen'],['Zusammenfassungen','Lange Texte in Sekunden erfassen','doc'],['Smarte Antworten','Vorschläge für Nachrichten','chat'],['Bildgenerierung','Bilder aus Beschreibungen','img'],['Sprachassistent','Mit Aria sprechen','mic']].map(f=>`<div class="row" onclick="O.aria()"><div class="ci" style="background:linear-gradient(140deg,#8b5cf6,#2f7cf6)">${ico(f[2],18)}</div><div class="g">${f[0]}<div class="s">${f[1]}</div></div><span style="opacity:.35">›</span></div>`).join('')}</div>`];
-const _go=O.go;
-Object.assign(O,{go(p){_go(p);const b=document.querySelector('#win-settings .bd');if(b){b.classList.remove('pgin');void b.offsetWidth;b.classList.add('pgin')}},
-dlg(t,m){$('#dlg').innerHTML=`<div class="dbox"><div class="dic">${ico('spark',26)}</div><h3>${t}</h3><p>${m}</p><button class="btn" onclick="O.dlgx()">OK</button></div>`;$('#dlg').classList.add('on')},
-dlgx(){$('#dlg').classList.remove('on')},
-aria(){const t=document.querySelector('#win-settings .tg');if(t){t.classList.add('on');setTimeout(()=>t.classList.remove('on'),1100)}setTimeout(()=>O.dlg('Aria AI','Aria AI is not supported in your region.'),380)}});
-/* Wisch-Geste vom unteren Rand */
-(function(){const e=$('#edge');let y0=0,t0=0,id=null,dy=0,w=null;const h=$('#home');
-const reset=()=>{if(w){w.style.transition='transform .5s var(--sp),border-radius .5s,opacity .3s';w.style.transform='';w.style.borderRadius='0';setTimeout(()=>{if(w)w.style.cssText=''},520)}h.style.transition='';h.style.opacity=open?0:1;h.style.transform=open?'scale(.94)':''};
-e.addEventListener('pointerdown',ev=>{y0=ev.clientY;t0=Date.now();id=ev.pointerId;dy=0;try{e.setPointerCapture(id)}catch(_){}w=open?$('#win-'+open):null;if(w){w.style.transition='none';w.style.transformOrigin='50% 100%'}});
-e.addEventListener('pointermove',ev=>{if(id===null)return;dy=Math.max(0,y0-ev.clientY);if(w){const p=Math.min(1,dy/320);w.style.transform=`translateY(${-dy*.3}px) scale(${1-p*.32})`;w.style.borderRadius=p*38+'px';h.style.transition='none';h.style.opacity=p;h.style.transform=`scale(${.94+p*.06})`}});
-e.addEventListener('pointerup',()=>{if(id===null)return;id=null;const v=dy/Math.max(1,Date.now()-t0),lk=!$('#lock').classList.contains('gone');
- if(lk){if(dy>50)O.unlock();return}
- if($('#cc').classList.contains('on')||$('#nc').classList.contains('on')){if(dy>30||dy<6){O.cc(0);O.nc(0)}return}
- if($('#drawer').classList.contains('on')){if(dy>30||dy<6)O.drawer(0);return}
- if(open&&w){if(dy>110||v>.6||dy<6){w.style.transition='transform .38s var(--sp),opacity .3s,border-radius .38s';w.style.transform='translateY(-5%) scale(.6)';w.style.opacity='0';h.style.transition='';h.style.opacity=1;h.style.transform='';setTimeout(()=>{w.style.cssText='';O.home()},340)}else reset();return}
- if(dy>70)O.drawer(1);else if(dy<6)O.home()});
-e.addEventListener('pointercancel',()=>{id=null;reset()})})();
-
-/* GESTURES */
-(function(){const os=$('#os');let y0=null,x0=0,area=null;
-os.addEventListener('pointerdown',e=>{const r=os.getBoundingClientRect();y0=e.clientY;x0=e.clientX-r.left;area=e.clientY<46?(x0>r.width/2?'cc':'nc'):null});
-window.addEventListener('pointerup',e=>{if(y0===null)return;const dy=e.clientY-y0;
-if(area==='cc'&&dy>50)O.cc(1);else if(area==='nc'&&dy>50)O.nc(1);else if(dy<-60&&($('#cc').classList.contains('on')||$('#nc').classList.contains('on'))){O.cc(0);O.nc(0)}y0=null});
-const lk=$('#lock');let t0,lx,ly,tm,fired;
-lk.addEventListener('pointerdown',e=>{if(e.clientY<46||$('#lked').classList.contains('on'))return;const b=e.target.closest('.lkb');if(b){lk._b=b;return}lk._b=null;t0=Date.now();lx=e.clientX;ly=e.clientY;fired=0;clearTimeout(tm);tm=setTimeout(()=>{fired=1;O.lkEdit()},500)});
-lk.addEventListener('pointermove',e=>{if(Math.abs(e.clientX-lx)>10||Math.abs(e.clientY-ly)>10)clearTimeout(tm)});
-lk.addEventListener('pointerup',e=>{clearTimeout(tm);if(lk._b){O.la(lk._b.dataset.a);lk._b=null;return}if(fired||$('#lked').classList.contains('on'))return;const dy=e.clientY-ly;if(dy<-60||(Date.now()-t0<300&&Math.abs(dy)<8))O.unlock()});
-lk.addEventListener('pointercancel',()=>clearTimeout(tm));lk.addEventListener('contextmenu',e=>e.preventDefault())})();
-/* BOOT */
-theme();home();cc();nc();tick();wxDemo();wxLoad();seed();
-(function(){const f=$('#bf'),b=$('#boot');let p=0;const iv=setInterval(()=>{p+=2.5;f.style.width=Math.min(p,100)+'%';if(p>=100){clearInterval(iv);setTimeout(()=>{b.style.opacity=0;setTimeout(()=>{b.style.display='none';if(!S.setupDone)O.startSetup()},700)},300)}},60)})();
-setInterval(tick,15000);
+/* ===== GESTURES ===== */
+const lockEl=$('#lock');let sy=0,my=0;
+lockEl.addEventListener('touchstart',e=>{if(e.target.closest('.lkb'))return;sy=e.touches[0].clientY;my=0},{passive:true});
+lockEl.addEventListener('touchmove',e=>{if(!sy)return;my=e.touches[0].clientY-sy;if(my<0){lockEl.style.transform=`translateY(${my}px)`;lockEl.style.transition='none'}},{passive:true});
+lockEl.addEventListener('touchend',()=>{if(my<-80){lockEl.style.transition='';lockEl.style.transform='';sy=0;O.unlock()}else{lockEl.style.transform='';sy=0}});
+let dockScroll=null;$('#edge').addEventListener('touchstart',e=>{dockScroll=e.touches[0].clientY},{passive:true});
+$('#edge').addEventListener('touchend',e=>{if(dockScroll!==null&&dockScroll-e.changedTouches[0].clientY>60)O.home();dockScroll=null});
+/* ===== BOOT ===== */
+setTimeout(()=>{$('#boot').style.opacity='0';setTimeout(()=>$('#boot').remove(),700)},1800);
+setTimeout(()=>{if(!S.setupDone)O.startSetup()},2300);
+setInterval(tick,1000);tick();theme();home();
+/* ===== TEST ===== */
+document.querySelectorAll('.lkb').forEach(b=>b.addEventListener('click',()=>O.la(b.dataset.a)));
+$('#home').addEventListener('touchstart',e=>{if(e.touches[0].clientX<40)return;O._x=e.touches[0].clientX},{passive:true});
+$('#home').addEventListener('touchend',e=>{if(!O._x)return;const dx=e.changedTouches[0].clientX-O._x;if(Math.abs(dx)>50)hp=dx<0?1:0;hpos();O._x=null});
 })();
 </script>
 </body>
