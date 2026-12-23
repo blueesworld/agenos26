@@ -616,10 +616,10 @@ const O={
   drawer(v){if(v){$('#drawer input').value='';dg('')} $('#drawer').classList.toggle('on',!!v)},
   dq(v){dg(v)},
   tab2(id,i){TS[id]=i;const c=$('#tc-'+id);if(c)c.innerHTML=CNT[id]();const t=$('#tb-'+id);if(t){t.querySelector('i').style.transform=`translateX(${i*100}%)`;[...t.children].slice(1).forEach((el,j)=>el.classList.toggle('on',j==i))}},
-  unlock(){$('#lock').classList.add('gone')},
-  lock(){O.home();$('#lock').classList.remove('gone')},
+  unlock(){const l=$('#lock');l.style.transform='';l.style.opacity='';l.classList.add('gone');$('#lked').classList.remove('on')},
+  lock(){O.home();const l=$('#lock');l.style.transform='';l.style.opacity='';l.classList.remove('gone')},
   la(a){if(a==='torch')O.set('torch');else{O.unlock();O.app('cam')}},
-  lockEdit(){toast('Sperrbildschirm-Editor aktiv')},
+  lockEdit(){O.lock();if(window.renderLkEd)renderLkEd();$('#lked').classList.add('on')},
   chk(){U.st='chk';rSet();setTimeout(()=>{U.st='ok';rSet()},1500)},
   reset(){if(confirm('Zurücksetzen?')){localStorage.removeItem('agen80');location.reload()}},
   c(k){const e=$('#cd');if(!e)return;if(k==='C')calc.d='0';else if(k!=='=')calc.d=(calc.d==='0'?k:calc.d+k);e.textContent=calc.d},
@@ -656,6 +656,109 @@ const O={
   startSetup(){S.setupDone=1;save()},
   sNext(){$('#setup').classList.remove('on');S.setupDone=1;save()}
 };
+
+// Lockscreen gesture & editor fix (swipe up to unlock, long-press to edit, buttons work)
+(function(){
+  const lk = $('#lock');
+  if(!lk) return;
+  let sy=0, cy=0, dragging=false, lpTimer=null, moved=false;
+
+  function renderLkEd(){
+    const ed = $('#lked');
+    if(!ed) return;
+    const L = S.lk;
+    ed.innerHTML = `<div class="gr"></div>
+      <div class="tabs">
+        <div class="on">Stil</div>
+        <div onclick="S.lk.date=S.lk.date?0:1;save();clock();toast('Datum '+(S.lk.date?'an':'aus'))">Datum</div>
+        <div onclick="O.unlock();O.app('settings');O.go('style')">Wallpaper</div>
+      </div>
+      <div class="ebody">
+        <div class="chips">
+          <div class="chip ${L.st==0?'on':''}" onclick="S.lk.st=0;save();clock();renderLkEd()">09:41</div>
+          <div class="chip ${L.st==1?'on':''}" onclick="S.lk.st=1;save();clock();renderLkEd()">09<br>41</div>
+          <div class="chip ${L.wt==200?'on':''}" onclick="S.lk.wt=200;save();clock();renderLkEd()">Thin</div>
+          <div class="chip ${L.wt==700?'on':''}" onclick="S.lk.wt=700;save();clock();renderLkEd()">Bold</div>
+        </div>
+        <div class="sw" style="padding-left:0">
+          ${LKC.map(c=>`<i class="${L.col===c?'on':''}" style="background:${c}" onclick="S.lk.col='${c}';save();clock();renderLkEd()"></i>`).join('')}
+        </div>
+      </div>
+      <div class="eb">
+        <button class="btn g2" onclick="$('#lked').classList.remove('on')">Schließen</button>
+        <button class="btn" onclick="$('#lked').classList.remove('on');O.unlock()">Fertig & Entsperren</button>
+      </div>`;
+  }
+  window.renderLkEd = renderLkEd;
+
+  lk.addEventListener('pointerdown', e=>{
+    if(lk.classList.contains('gone')) return;
+    if(e.target.closest('.lkb')) return;
+    dragging=true; moved=false; sy=e.clientY; cy=e.clientY;
+    lk.style.transition='none';
+    clearTimeout(lpTimer);
+    lpTimer=setTimeout(()=>{
+      if(!moved){
+        dragging=false;
+        lk.style.transition='';
+        lk.style.transform='';
+        renderLkEd();
+        $('#lked').classList.add('on');
+      }
+    }, 550);
+  });
+
+  window.addEventListener('pointermove', e=>{
+    if(!dragging) return;
+    cy=e.clientY;
+    const dy=cy-sy;
+    if(Math.abs(dy)>8) moved=true;
+    if(dy<0){
+      lk.style.transform=`translateY(${dy}px)`;
+      lk.style.opacity=String(Math.max(0.15, 1 + dy/420));
+    }
+  });
+
+  function endDrag(){
+    clearTimeout(lpTimer);
+    if(!dragging) return;
+    dragging=false;
+    const dy=cy-sy;
+    lk.style.transition='';
+    if(dy<-90){
+      lk.style.transform='';
+      lk.style.opacity='';
+      O.unlock();
+    }else{
+      lk.style.transform='';
+      lk.style.opacity='';
+    }
+  }
+  window.addEventListener('pointerup', endDrag);
+  window.addEventListener('pointercancel', endDrag);
+
+  document.querySelectorAll('#lock .lkb').forEach(btn=>{
+    btn.addEventListener('click', e=>{
+      e.stopPropagation();
+      const a=btn.dataset.a;
+      if(a==='torch'){O.set('torch');toast(S.torch?'Taschenlampe an':'Taschenlampe aus')}
+      if(a==='cam'){O.unlock();O.app('cam')}
+    });
+  });
+
+  // Fallback click on hint text to unlock if user is stuck
+  const lh=$('#lh');
+  if(lh){lh.style.cursor='pointer';lh.addEventListener('click',()=>O.unlock())}
+
+  // Close lock editor when tapping outside
+  document.addEventListener('pointerdown', e=>{
+    const ed=$('#lked');
+    if(ed && ed.classList.contains('on') && !e.target.closest('#lked') && !e.target.closest('#lock')){
+      ed.classList.remove('on');
+    }
+  });
+})();
+
 window.O=O;
 
 theme();home();cc();nc();tick();
